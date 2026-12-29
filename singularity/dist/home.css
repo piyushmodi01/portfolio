@@ -52,3 +52,6 @@ html[data-boot=skip] #boot{display:none}
 @keyframes fade-in{from{opacity:0}}
 @keyframes rise-in{from{opacity:0;transform:translateY(var(--space-16))}}
 @media (prefers-reduced-motion:reduce){.hero.is-leaving,.hero.is-entering,.app-enter .sg-sidenav,.app-enter .app-tools,.app-enter .app-view,.app-enter .sg-footer{animation:none}}
+/* The hero video is decoration with its own pause button: never show the browser's own play button on it */
+.hero__media video::-webkit-media-controls,.hero__media video::-webkit-media-controls-start-playback-button,.hero__media video::-webkit-media-controls-overlay-play-button,.hero__media video::-webkit-media-controls-panel{display:none!important;-webkit-appearance:none}
+.hero__media video{pointer-events:none}

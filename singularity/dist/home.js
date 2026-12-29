@@ -9,6 +9,12 @@
   }
   if (v) {
     var still = hero.querySelector(".hero__still"), media = hero.querySelector(".hero__media");
+    // Safari only autoplays when the muted property is true and playsinline is set. Setting them in script covers markup inserted or cloned after parsing.
+    v.muted = true; v.defaultMuted = true; v.playsInline = true; v.disablePictureInPicture = true; v.removeAttribute("controls");
+    v.setAttribute("webkit-playsinline", "");
+    // Some browsers pause an autoplaying video (low power mode, a hidden tab, a scroll) and show their own play button. Start it again unless the visitor paused it.
+    ["pause", "suspend", "stalled"].forEach(function (ev) { v.addEventListener(ev, function () { if (!userPaused && !document.hidden && v.paused) setTimeout(function () { if (!userPaused && v.paused) setPaused(false); }, 150); }); });
+    if ("IntersectionObserver" in window) new IntersectionObserver(function (en) { if (en[0].isIntersecting && !userPaused && v.paused) setPaused(false); }).observe(hero);
     v.addEventListener("error", function () { v.hidden = true; });
     v.addEventListener("playing", function () { if (still) still.hidden = true; });
     setPaused(false);
