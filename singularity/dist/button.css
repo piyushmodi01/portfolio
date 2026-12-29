@@ -209,3 +209,15 @@
   .sg-btn[disabled],
   .sg-btn[aria-disabled="true"] { background: Canvas; color: GrayText; border-color: GrayText; forced-color-adjust: none; }
 }
+
+/* Browsers without color-mix(): the glow is a solid halo (no pointer-following ring) and the danger states use the shared state fills. */
+@supports not (color: color-mix(in srgb, red 50%, blue)) {
+  .sg-btn--primary::before { background: none; box-shadow: 0 0 var(--space-24) var(--fill-primary-glow); }
+  .sg-btn--danger:is(:hover, [data-state="hover"]) { background: var(--state-hover); }
+  .sg-btn--danger:is(:active, [data-state="pressed"]) { background: var(--state-pressed); }
+  @keyframes sg-done {
+    0% { box-shadow: 0 0 0 0 var(--fill-primary-glow); transform: scale(0.97); }
+    40% { transform: scale(1.03); }
+    100% { box-shadow: 0 0 0 var(--space-8) transparent; transform: scale(1); }
+  }
+}

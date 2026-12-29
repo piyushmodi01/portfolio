@@ -145,3 +145,11 @@
   .sg-choice:has(:disabled) .sg-choice__input:checked + .sg-choice__box { background: GrayText; border-color: GrayText; }
   .sg-choice:has(:disabled) .sg-choice__input:checked + .sg-choice__box::after { background: Canvas; }
 }
+
+/* Browsers without :has(): style the disabled box from the input itself (the cursor and label colour on the whole row need :has()). */
+@supports not selector(:has(*)) {
+  .sg-choice__input:disabled + .sg-choice__box { background: transparent; border-color: var(--border-subtle); }
+  .sg-choice__input:disabled:checked + .sg-choice__box,
+  .sg-choice__input[type="checkbox"]:disabled:indeterminate + .sg-choice__box { background: var(--state-pressed); border-color: transparent; }
+  .sg-choice__input:disabled + .sg-choice__box::after { background: var(--text-disabled); }
+}

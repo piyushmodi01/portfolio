@@ -49,3 +49,8 @@
 @media (prefers-reduced-motion: reduce) {
   .sg-select .sg-field__control::after { transition: none; }
 }
+
+/* Browsers without :has(): keep a visible focus ring by drawing it on the trigger itself. */
+@supports not selector(:has(*)) {
+  .sg-select__trigger:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+}

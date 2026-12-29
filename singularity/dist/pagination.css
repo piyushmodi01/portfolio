@@ -12,3 +12,11 @@
   .sg-pager .sg-pager__page, .sg-pager .sg-pager__gap { display: none; }
   .sg-pager__status { display: block; flex: 1; text-align: center; }
 }
+
+/* Older browsers without container queries: same layout rules keyed to the viewport instead, so the component still adapts. */
+@supports not (container-type: inline-size) {
+  @media (max-width: 39.99rem) {
+    .sg-pager .sg-pager__page, .sg-pager .sg-pager__gap { display: none; }
+    .sg-pager__status { display: block; flex: 1; text-align: center; }
+  }
+}

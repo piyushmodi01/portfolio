@@ -154,3 +154,10 @@ textarea.sg-field__input { min-height: 7rem; resize: vertical; }
 @media (prefers-reduced-motion: reduce) {
   .sg-field__control, .sg-field__label { transition: none; }
 }
+
+/* Browsers without :has(): hide the clear button from the input's later-sibling position. */
+@supports not selector(:has(*)) {
+  .sg-field__input:disabled ~ .sg-field__clear,
+  .sg-field__input:read-only:not(select):not(:disabled) ~ .sg-field__clear,
+  .sg-field--search .sg-field__input:placeholder-shown ~ .sg-field__clear { display: none; }
+}

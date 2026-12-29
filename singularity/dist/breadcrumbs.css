@@ -54,3 +54,22 @@
 @media (prefers-reduced-motion: reduce) {
   .sg-crumbs__link { transition: none; }
 }
+
+/* Older browsers without container queries: same layout rules keyed to the viewport instead, so the component still adapts. */
+@supports not (container-type: inline-size) {
+  @media (max-width: 39.99rem) {
+    .sg-crumbs__link { padding-inline: var(--space-8); }
+    .sg-crumbs:not(.sg-crumbs--full) .sg-crumbs__item:not(.sg-crumbs__item--parent):not(:last-child) { display: none; }
+    .sg-crumbs:not(.sg-crumbs--full) .sg-crumbs__item--parent::before { display: none; }
+    .sg-crumbs:not(.sg-crumbs--full) .sg-crumbs__item--parent .sg-crumbs__link::before {
+      content: "";
+      width: var(--space-4);
+      height: var(--space-4);
+      margin-inline-end: var(--space-8);
+      border-inline-start: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+      transform: rotate(45deg);
+    }
+    .sg-crumbs:not(.sg-crumbs--full) .sg-crumbs__item--parent + .sg-crumbs__item { display: none; }
+  }
+}

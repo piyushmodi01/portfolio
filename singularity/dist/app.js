@@ -133,7 +133,7 @@
     }
     var a = e.target.closest && e.target.closest("a[href]");
     if (a && a.closest(".stage, .show, .vw-stage, .code, .vw-code")) e.preventDefault();
-    if (a && a.hasAttribute("data-skip-main")) { e.preventDefault(); if (!view.closest("[hidden]")) view.focus(); }
+    if (a && a.hasAttribute("data-skip-main")) { e.preventDefault(); var t = view.closest("[hidden]") ? document.querySelector(".hero__cta a") : view; if (t) t.focus(); }
   });
   document.addEventListener("sg:section", function (e) {
     if (!cur || !e.detail || !view.contains(e.target)) return;

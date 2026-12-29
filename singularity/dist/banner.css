@@ -34,3 +34,17 @@
   .sg-banner__actions { order: 3; flex-basis: calc(100% - var(--space-24) - var(--space-12)); margin-inline-start: calc(var(--space-24) + var(--space-12)); flex-wrap: wrap; }
   .sg-banner__close { order: 2; margin-inline-start: auto; }
 }
+
+/* Older browsers without container queries: same layout rules keyed to the viewport instead, so the component still adapts. */
+@supports not (container-type: inline-size) {
+  @media (max-width: 39.99rem) {
+    .sg-banner__body { flex-basis: calc(100% - var(--space-24) - var(--control-sm) - var(--space-12) * 2); }
+    .sg-banner__actions { order: 3; flex-basis: calc(100% - var(--space-24) - var(--space-12)); margin-inline-start: calc(var(--space-24) + var(--space-12)); flex-wrap: wrap; }
+    .sg-banner__close { order: 2; margin-inline-start: auto; }
+  }
+}
+
+/* Browsers without color-mix(): card fill and a solid hue border instead of the mixed tints. */
+@supports not (color: color-mix(in srgb, red 50%, blue)) {
+  .sg-banner { background: var(--bg-card); border-color: var(--sg-banner-hue); }
+}

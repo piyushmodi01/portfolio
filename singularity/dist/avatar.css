@@ -55,3 +55,8 @@
 .sg-avatar-group > .sg-avatar--md,
 .sg-avatar-group > .sg-avatar--lg { margin-inline-start: calc(var(--space-8) * -1); }
 .sg-avatar-group > .sg-avatar--count { background: var(--border-subtle); text-transform: none; }
+
+/* Browsers without color-mix(): a plain neutral tint instead of the hue tint. */
+@supports not (color: color-mix(in srgb, red 50%, blue)) {
+  .sg-avatar { background: var(--state-hover); }
+}

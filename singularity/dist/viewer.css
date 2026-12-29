@@ -33,6 +33,7 @@
 .vw-code{position:relative;border:1px solid var(--border-subtle);border-radius:var(--radius-14);background:var(--bg-card)}
 .vw-code [data-copy]{position:absolute;top:var(--space-8);inset-inline-end:var(--space-8)}
 .vw-code pre{margin:0;padding:var(--space-16) var(--space-56) var(--space-16) var(--space-16);overflow-x:auto;font:var(--text-caption-size)/1.6 var(--font-mono);color:var(--text-primary)}
+.vw-code--wrap pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:calc(var(--space-8) + var(--control-sm) + var(--space-4)) var(--space-16) var(--space-16)}
 .vw-code pre:focus-visible{outline:2px solid var(--focus-ring);outline-offset:-2px}
 @media (max-width:47.99rem){.vw-actions{margin-inline-start:0;width:100%}}
 @media (pointer:coarse){.vw-sw__item{width:var(--control-md);height:var(--control-md)}}

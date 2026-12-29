@@ -73,3 +73,8 @@
   .sg-accordion__trigger[aria-expanded="true"] { border-inline-start: var(--space-4) solid Highlight; }
   .sg-accordion__trigger:disabled { color: GrayText; }
 }
+
+/* Browsers without :has(): accordion.js mirrors aria-expanded onto the item as data-open, and the panel opens from that. */
+@supports not selector(:has(*)) {
+  .sg-accordion__item[data-open="true"] > .sg-accordion__panel { grid-template-rows: 1fr; visibility: visible; transition-delay: 0s; }
+}
