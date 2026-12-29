@@ -39,7 +39,6 @@
     if (lookDone || !look || stat || !lookMQ.matches) return;
     lookDone = true;
     look.innerHTML = Object.keys(ART).map((k) => PIC[k] ? (typeof PIC[k] === "string" ? `<img class="pic" data-v="${k}" src="${PIC[k]}" alt="" loading="lazy">` : `<img class="pic th-dark" data-v="${k}" src="${PIC[k].dark}" alt="" loading="lazy"><img class="pic th-light" data-v="${k}" src="${PIC[k].light}" alt="" loading="lazy">`) : art(k).replace("<svg", `<svg data-v="${k}"`)).join("") + `<span class="tag">Placeholder drawing</span>`;
-    const out = document.createElement("p"); out.className = "out"; look.appendChild(out);
     let raf = 0, tx = 0, ty = 0, x = 0, y = 0, shown = false;
     const tick = () => {
       raf = 0;
@@ -54,11 +53,10 @@
     };
     const enter = (a, e) => {
       look.querySelectorAll("svg, img.pic").forEach((s) => s.classList.toggle("on", s.dataset.v === a.dataset.v)); look.classList.toggle("pic", !!PIC[a.dataset.v]);
-      out.textContent = a.dataset.res || ""; out.classList.toggle("on", !!a.dataset.res);
       if (!shown) { tx = Math.min(e.clientX + 32, innerWidth - look.offsetWidth - 16); ty = e.clientY - look.offsetHeight / 2; x = tx; y = ty; look.style.transform = `translate3d(${x}px, ${y}px, 0)`; }
       shown = true; look.classList.add("on"); aim(e);
     };
-    const leave = () => { shown = false; look.classList.remove("on"); out.classList.remove("on"); look.querySelectorAll("svg, img.pic").forEach((s) => s.classList.remove("on")); };
+    const leave = () => { shown = false; look.classList.remove("on"); look.querySelectorAll("svg, img.pic").forEach((s) => s.classList.remove("on")); };
     document.querySelectorAll(".proj").forEach((a) => {
       a.addEventListener("pointerenter", (e) => enter(a, e));
       a.addEventListener("pointermove", aim);

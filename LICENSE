@@ -1,0 +1,19 @@
+Copyright (c) 2026 Piyush Modi. All rights reserved.
+
+This repository contains the source of piyushmodi.com: its design and theme,
+layout, code, copy, images, drawings, animations and case studies.
+
+No licence is granted. You may view the published site and read this source.
+You may not copy, reproduce, modify, redistribute, sell, or build a derivative
+work from the design, theme, code, copy or images, in whole or in part, without
+prior written permission from Piyush Modi.
+
+Exceptions, each under its own licence:
+- Singularity (the design system under singularity/) is published separately
+  under MIT (code) and CC BY 4.0 (docs); see github.com/piyushmodi01/singularity.
+- Third-party fonts keep their own licences.
+
+Case-study content may include work owned by former employers or clients.
+No rights to that work are granted.
+
+Contact: piyushmodi01@gmail.com
