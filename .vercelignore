@@ -1,0 +1,6 @@
+*.md
+_src
+linkedin
+logos.html
+signatures.html
+singularity/dist/tests.js

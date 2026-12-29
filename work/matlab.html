@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Improving MATLAB's Plot Viewing Experience | Piyush Modi</title>
+<meta name="description" content="In a usability study, 1 of 7 engineers found the feature. After the redesign, all 7 did, and arranging plots dropped from 35 to 45 seconds to 5 to 8. These are research results.">
+<meta name="color-scheme" content="dark light">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20172%2096%27%3E%3Cstyle%3Epath%7Bfill%3Anone%3Bstroke%3A%23000%3Bstroke-width%3A9%3Bstroke-linecap%3Around%3Bstroke-linejoin%3Around%7Dcircle%7Bfill%3A%23000%7D%40media%20%28prefers-color-scheme%3Adark%29%7Bpath%7Bstroke%3A%23fff%7Dcircle%7Bfill%3A%23fff%7D%7D%3C/style%3E%3Cpath%20d%3D%27M12%2014%20C22%2030%2032%2054%2028%2068%20C25%2082%2010%2084%2012%2068%20C14%2052%2028%2016%2046%2016%20C60%2016%2058%2042%2040%2044%20C32%2045%2034%2037%2046%2037%20C62%2037%2074%2044%2092%2042%20C112%2040%20120%2030%20148%2032%27/%3E%3Ccircle%20cx%3D%27160%27%20cy%3D%2733%27%20r%3D%275.5%27/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Piyush Modi">
+<meta property="og:title" content="Improving MATLAB's Plot Viewing Experience | Piyush Modi">
+<meta property="og:description" content="In a usability study, 1 of 7 engineers found the feature. After the redesign, all 7 did, and arranging plots dropped from 35 to 45 seconds to 5 to 8. These are research results.">
+<meta property="og:image" content="https://piyushmodi.com/img/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../landing.css?v=45">
+<script>
+  (function () {
+    var d = document.documentElement, q = new URLSearchParams(location.search);
+    d.classList.add(q.has("static") ? "static" : "js");
+    var t = q.get("theme");
+    try { t = t || localStorage.getItem("pm-theme"); } catch (e) {}
+    if (t === "light" || t === "dark") d.dataset.theme = t;
+  })();
+</script>
+</head>
+<body>
+<header class="bar top">
+  <a class="mark" href="../index.html" aria-label="Piyush Modi, home"><svg viewBox="0 0 172 96" aria-hidden="true"><path pathLength="1" d="M12 14 C22 30 32 54 28 68 C25 82 10 84 12 68 C14 52 28 16 46 16 C60 16 58 42 40 44 C32 45 34 37 46 37 C62 37 74 44 92 42 C112 40 120 30 148 32"/><circle cx="160" cy="33" r="4.8"/></svg></a>
+  <nav aria-label="Primary">
+    <a href="../work.html">Work</a>
+      <a href="../about.html">About</a>
+      <a href="../resume.html">Resume</a>
+    <button class="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="sheet"><span></span><span></span></button>
+    <button class="theme" type="button" aria-label="Switch to light theme"><svg class="i-sun" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="3.6"/><path d="M10 2.2v1.8M10 16v1.8M2.2 10H4M16 10h1.8M4.5 4.5l1.3 1.3M14.2 14.2l1.3 1.3M15.5 4.5l-1.3 1.3M5.8 14.2l-1.3 1.3"/></svg><svg class="i-moon" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.2 11.9A6.6 6.6 0 0 1 8.1 3.8a6.6 6.6 0 1 0 8.1 8.1z"/></svg></button>
+  </nav>
+</header>
+<div class="sheet" id="sheet" aria-hidden="true"><nav aria-label="Menu"><a href="../work.html">Work</a><a href="../about.html">About</a><a href="../resume.html">Resume</a></nav></div>
+<main class="case">
+  <p class="crumb"><a href="../work.html">Work</a> / Case study</p>
+  <h1>Improving MATLAB's Plot Viewing Experience</h1>
+
+
+  <p class="lede">MATLAB engineers generate dozens of plots in one session. Each time they re-run code, their arrangement is lost. MathWorks had built a fix, but only 1 of 7 engineers in a usability study could find it.</p>
+  <dl class="facts">
+    <div><dt>Company</dt><dd>MathWorks</dd></div>
+    <div><dt>Role</dt><dd>Product Designer</dd></div>
+    <div><dt>Project period</dt><dd>Sep 2023 to Jan 2024</dd></div>
+  </dl>
+  <div class="cs-media"><figure class="fig"><img class="th-dark" src="img/matlab-00-hero-dark.jpg" alt="MATLAB on a laptop with three plot windows floating around it"><img class="th-light" src="img/matlab-00-hero-original.png" alt="MATLAB on a laptop with three plot windows floating around it (light mode)"><figcaption></figcaption></figure></div>
+
+  <section class="cs chap"><h2><span class="n">01</span>The World</h2><div class="body">
+    <p>Engineers and scientists at Tesla, NASA, aerospace companies and research labs use MATLAB to compare test results. That means plots, often dozens at a time.</p>
+    <p>New plot windows float and stack on top of each other. To compare two, you drag and resize by hand. Re-run the code and the arrangement is gone.</p>
+    <p>Nobody files a ticket for this. It's slow and repetitive, and people accept it as part of the job.</p>
+    <figure class="fig"><video src="img/matlab-02-problem-statement.mp4" poster="img/matlab-02-problem-statement-poster.jpg" muted loop playsinline preload="metadata" aria-label="Plot windows floating and stacking in MATLAB"></video><figcaption>Run code, get floating windows, arrange them by hand. Run again, lose everything.</figcaption></figure>
+    <aside class="why"><b>Why this matters</b>The friction was invisible because engineers were used to it. My job was to find what they had stopped questioning.</aside>
+  </div></section>
+
+  <section class="cs chap"><h2><span class="n">02</span>The Problem</h2><div class="body">
+    <p class="sub">MathWorks had already built a better way, but almost nobody knew about it.</p>
+    <p>Engineering had built Tab and Tile View: all plots in one window as tabs, one click to arrange them in a grid. No dragging, and the layout survives a re-run.</p>
+    <div class="duo">
+      <div><span>Before</span><h3>Floating windows. A mess every run.</h3></div>
+      <div><span>Tab &amp; Tile View</span><h3>One window. One click arranges everything.</h3></div>
+    </div>
+    <figure class="fig"><video src="img/matlab-03-tab-tile-before.mp4" poster="img/matlab-03-tab-tile-before-poster.jpg" muted loop playsinline preload="metadata" aria-label="Tab and Tile view in MATLAB before the redesign"></video><figcaption>Tab and Tile View: all plots in one window, arranged into a grid in a few clicks.</figcaption></figure>
+    <blockquote class="pull">"No more manual rearrangement. Finally."<cite>Engineer, MathWorks usability study</cite></blockquote>
+    <p>Every engineer reacted the same way. The feature worked.</p>
+    <p>The researcher gave the same engineers one task: find the feature that arranges plots into a grid.</p>
+    <p><strong>Only 1 of 7 found it without help.</strong></p>
+    <div class="stats two">
+      <div><b data-n="7">7</b><span>engineers asked to find the feature</span></div>
+      <div><b data-n="1">1</b><span>found it without help, in five minutes</span></div>
+    </div>
+    <figure class="fig wide s80"><img src="img/matlab-11-tile-all-submenu.png" alt="The Tile All submenu showing radio buttons and a 5x5 grid picker" loading="lazy"><figcaption>The &quot;Tile All&quot; submenu: three layout modes and a grid picker, for something engineers wanted done automatically.</figcaption></figure>
+    <p>It was hidden in a 3-dot menu under the label "Tile All", which meant nothing to someone looking for a grid. Those who found it hit a submenu with radio buttons and a 5×5 grid picker, like inserting a table in Word. Nobody connected that to "arrange my plots."</p>
+  </div></section>
+
+  <section class="cs chap"><h2><span class="n">03</span>The Work</h2><div class="body">
+    <p class="sub">Before the Beta launch, MathWorks brought me in to review the whole plot-viewing experience. The goal was to find every place it was harder than it should be.</p>
+    <p>I tested the current experience start to finish, then studied tools engineers already use: VS Code, Figma, Chrome DevTools, Power BI and Tableau. The goal was a fix that fits what they know, with nothing new to learn.</p>
+    <figure class="fig"><img src="img/matlab-04-benchmarking-logos.png" alt="VS Code, Figma, Chrome DevTools, Power BI, Tableau logos" loading="lazy"><figcaption></figcaption></figure>
+    <p>Benchmarking also showed gaps in MATLAB's tab view: no way to recover a closed tab, no pinning, no grouping. To get a plot back, you re-run the code.</p>
+    <p>These gaps weren't in the brief. I ran an Impact-Effort session with the researcher, PM and engineering lead and put every idea on one board. "Quick switching between views" was high impact and low effort. We all agreed. The rest went to the backlog.</p>
+    <figure class="fig s72"><video src="img/matlab-05-impact-effort-matrix.mp4" poster="img/matlab-05-impact-effort-matrix-poster.png" style="aspect-ratio:1/1" muted loop playsinline preload="metadata" aria-label="The impact and effort board"></video><figcaption>The Impact-Effort board: one session, one clear winner.</figcaption></figure>
+  </div></section>
+
+  <section class="cs chap"><h2><span class="n">04</span>What I tried, and why it didn't work</h2><div class="body">
+    <p class="sub">The matrix told us what to solve: make switching views easy to find and use. Here is where the design starts.</p>
+    <div class="tried">
+      <article><div class="t"><span>01</span><h3>A header above the tabs</h3><p>Global actions in a 3-dot menu, local ones in each tab, plus two view buttons. MATLAB had never done this, and it needed sign-off from every team. Too big for one feature.</p></div><figure class="fig"><img src="img/matlab-12-rejected-taskbar.png" alt="Rejected: a parent header above the tabs" loading="lazy"><figcaption></figcaption></figure></article>
+      <article><div class="t"><span>02</span><h3>A toggle in the menu</h3><p>A toggle shows two states better than anything else. But the design system had no toggle for menus, and the platform could not support one.</p></div><figure class="fig"><img src="img/matlab-13-rejected-toggle.png" alt="Rejected: a toggle in the menu" loading="lazy"><figcaption></figcaption></figure></article>
+      <article><div class="t"><span>03</span><h3>A View tab in the ribbon</h3><p>Two toggle buttons in the most visible spot. But every other View tab acts on the current window, and this one would change every plot. That inconsistency was enough to drop it.</p></div><figure class="fig"><img src="img/matlab-14-rejected-ribbon.png" alt="Rejected: view buttons in the ribbon" loading="lazy"><figcaption></figcaption></figure></article>
+    </div>
+    <p class="big">If dev can't build any of these, what can they build?</p>
+    <p>I stopped asking what was ideal and asked what was possible: the 1980s codebase, existing design system parts, and patterns MATLAB users already knew.</p>
+    <p class="big">A checkbox.</p>
+    <p>Not glamorous. But MATLAB menus already used checkboxes, engineers knew how to read one, it fit the design system, and the code could support it.</p>
+    <figure class="fig"><video src="img/matlab-06-context-menu-redesign.mp4" poster="img/matlab-06-context-menu-redesign-poster.jpg" muted loop playsinline preload="metadata" aria-label="The redesigned menu with the Tiled View checkbox"></video><figcaption>The redesign: one checkbox switches tabs to a tiled grid. The menu is grouped: Views, then actions for all figures, then for the current figure.</figcaption></figure>
+    <figure class="fig"><img src="img/matlab-10-feature-cleanup.png" alt="Alphabetize and Tab Position removed from the context menu" loading="lazy"><figcaption>Alphabetize and Tab Position are removed. Both were in every session and almost nobody used them.</figcaption></figure>
+    <aside class="why"><b>Why this matters</b>Removing little-used options cuts noise and makes the feature that matters easier to find.</aside>
+    <aside class="decide"><b>The decision that defined the redesign</b>Check "Tiled View" and all plots arrange themselves in the best layout. No setup needed.</aside>
+    <p class="tags">Interaction Design · Usability Research · Constraint-Based Design · Context Menu · Engineering Tools · MATLAB</p>
+  </div></section>
+
+  <section class="cs chap"><h2><span class="n">05</span>What Changed</h2><div class="body">
+    <p class="sub">The redesign was released in an alpha build. In research sessions, finding the feature went from 1 in 7 engineers to all 7, and arranging plots dropped from 35-45 seconds to 5-8.</p>
+    <p>When I showed the final design, the developers who had maintained that code for years reacted first. They had watched users struggle with this for a long time. That meant more than any test metric.</p>
+    <figure class="fig"><video src="img/matlab-06-context-menu-redesign.mp4" poster="img/matlab-07-feature-tiled-view.png" muted loop playsinline preload="metadata" aria-label="The redesigned menu with the Tiled View checkbox"></video><figcaption>After: one checkbox, one click, plots arranged for you.</figcaption></figure>
+    <aside class="why"><b>Why this matters</b>The engineer from Chapter 01, who ran code and lost everything, now runs the same code and finds a tiled layout waiting.</aside>
+    <div class="stats">
+      <div><b data-n="1">1</b><span>out of 7 engineers found the feature before the redesign</span></div>
+      <div><b data-n="80" data-s="%">80%</b><span>faster plot arrangement: 35-45 seconds down to 5-8, in research sessions</span></div>
+      <div><b data-n="10" data-s="+">10+</b><span>design directions explored. Three were good enough to present to leadership.</span></div>
+    </div>
+    <p class="close"><span class="kick">What MATLAB taught me</span>You don't know the interface, the user does. Meet them where they already are.</p>
+    <div class="walk"><b>Walkthrough on request</b><h3>Want to see the full design process?</h3><p class="row"><a class="open-ds" href="mailto:piyushmodi01@gmail.com?subject=Walkthrough%20request">Request a walkthrough</a><a class="plain" href="../about.html">About me</a></p></div>
+  </div></section>
+  <section class="cs"><h2>Next</h2><div class="body"><p><a class="plain" href="forms-platform.html" style="color:var(--fg)">A form builder that helped teams ship government forms faster.</a></p></div></section>
+</main>
+<footer class="bar foot end">
+  <span>Open to senior and staff roles</span>
+  <span class="clock" data-tz="America/Los_Angeles">Sacramento, CA</span>
+  <span class="links"><a href="https://www.linkedin.com/in/piyushmodi01" rel="me noopener" target="_blank">LinkedIn</a>
+    <button class="copy" type="button" data-email="piyushmodi01@gmail.com"><span class="copy-label">piyushmodi01@gmail.com</span><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5" stroke="currentColor"/><path d="M10.5 3.5v-.5A1.5 1.5 0 0 0 9 1.5H3A1.5 1.5 0 0 0 1.5 3v6A1.5 1.5 0 0 0 3 10.5h.5" stroke="currentColor"/></svg></button></span>
+</footer>
+<script src="../site.js?v=1"></script>
+<script src="../case.js?v=13"></script>
+</body>
+</html>

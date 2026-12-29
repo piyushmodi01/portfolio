@@ -1,0 +1,22 @@
+.sg-tokenfield .sg-field__control { flex-wrap: wrap; align-items: center; gap: var(--space-4); padding: var(--space-24) var(--space-12) calc(var(--space-8) - 2px) var(--space-12); cursor: text; }
+.sg-tokenfield__list { display: contents; list-style: none; margin: 0; padding: 0; }
+.sg-tokenfield__list > li { display: inline-flex; min-width: 0; max-width: 100%; }
+.sg-tokenfield__input {
+  flex: 1;
+  min-width: min(8rem, 100%);
+  height: var(--control-sm);
+  margin: 0;
+  padding: 0 var(--space-4);
+  background: transparent;
+  border: 0;
+  outline: 0;
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: var(--text-body-lg-size);
+  line-height: var(--text-body-lg-line);
+}
+.sg-tokenfield .sg-field__label { top: var(--space-16); }
+.sg-tokenfield:focus-within .sg-field__label,
+.sg-tokenfield[data-state="focus"] .sg-field__label,
+.sg-tokenfield[data-filled="true"] .sg-field__label { transform: translateY(calc(var(--space-8) * -1 - 2px)) scale(0.75); }
+.sg-tokenfield[data-max-reached="true"] .sg-tokenfield__input { display: none; }

@@ -1,0 +1,14 @@
+.sg-pager { container: sg-pager / inline-size; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4); width: 100%; font-family: var(--font-sans); }
+.sg-pager .sg-pager__page { min-width: var(--control-md); padding-inline: var(--space-8); font-variant-numeric: tabular-nums; }
+.sg-pager.sg-pager--sm .sg-pager__page { min-width: var(--control-sm); }
+.sg-pager .sg-pager__page[aria-current="page"] { background: var(--control-selected-bg); color: var(--control-selected-text); box-shadow: var(--shadow-2); cursor: default; }
+.sg-pager__gap { display: inline-grid; place-items: center; min-width: var(--control-sm); color: var(--text-muted); }
+.sg-pager__status { display: none; padding-inline: var(--space-8); font-size: var(--text-body-sm-size); line-height: var(--text-body-sm-line); color: var(--text-muted); font-variant-numeric: tabular-nums; }
+@media (pointer: coarse) {
+  .sg-pager .sg-pager__page, .sg-pager.sg-pager--sm .sg-pager__page { min-width: var(--control-lg); }
+  .sg-pager .sg-pager__nav { width: var(--control-lg); height: var(--control-lg); }
+}
+@container sg-pager (max-width: 39.99rem) {
+  .sg-pager .sg-pager__page, .sg-pager .sg-pager__gap { display: none; }
+  .sg-pager__status { display: block; flex: 1; text-align: center; }
+}

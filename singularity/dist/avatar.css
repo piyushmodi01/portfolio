@@ -1,0 +1,57 @@
+.sg-avatar {
+  --sg-avatar-size: var(--space-40);
+  --sg-avatar-hue: var(--text-muted);
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  box-sizing: border-box;
+  width: var(--sg-avatar-size);
+  height: var(--sg-avatar-size);
+  overflow: hidden;
+  border-radius: var(--radius-full);
+  background: color-mix(in srgb, var(--sg-avatar-hue) 22%, transparent);
+  box-shadow: inset 0 0 0 1px var(--border-subtle);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: var(--text-label-md-size);
+  line-height: 1;
+  font-weight: var(--text-label-md-weight);
+  letter-spacing: 0;
+  text-transform: uppercase;
+  white-space: nowrap;
+  user-select: none;
+  vertical-align: middle;
+}
+.sg-avatar--xs { --sg-avatar-size: var(--space-24); font-size: var(--text-caption-size); }
+.sg-avatar--sm { --sg-avatar-size: var(--control-sm); font-size: var(--text-label-sm-size); }
+.sg-avatar--md { --sg-avatar-size: var(--control-md); font-size: var(--text-label-md-size); }
+.sg-avatar--lg { --sg-avatar-size: var(--control-lg); font-size: var(--text-label-lg-size); }
+
+.sg-avatar--ember { --sg-avatar-hue: var(--tag-ember); }
+.sg-avatar--blue { --sg-avatar-hue: var(--tag-blue); }
+.sg-avatar--violet { --sg-avatar-hue: var(--tag-violet); }
+.sg-avatar--cyan { --sg-avatar-hue: var(--tag-cyan); }
+.sg-avatar--fuchsia { --sg-avatar-hue: var(--tag-fuchsia); }
+.sg-avatar--slate { --sg-avatar-hue: var(--tag-slate); }
+
+.sg-avatar__initials { grid-area: 1 / 1; }
+.sg-avatar__img {
+  grid-area: 1 / 1;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
+}
+.sg-avatar__icon { grid-area: 1 / 1; width: 50%; height: 50%; color: var(--text-primary); }
+.sg-avatar[data-failed] .sg-avatar__img { display: none; }
+
+.sg-avatar-group { display: inline-flex; align-items: center; padding-inline-start: var(--space-8); }
+.sg-avatar-group > .sg-avatar {
+  margin-inline-start: calc(var(--space-4) * -1);
+  box-shadow: 0 0 0 2px var(--bg-page);
+}
+.sg-avatar-group > .sg-avatar--md,
+.sg-avatar-group > .sg-avatar--lg { margin-inline-start: calc(var(--space-8) * -1); }
+.sg-avatar-group > .sg-avatar--count { background: var(--border-subtle); text-transform: none; }

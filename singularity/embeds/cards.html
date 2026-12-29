@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en" data-theme="accretion" data-mode="dark">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Decisions</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../dist/tokens.css"><link rel="stylesheet" href="../dist/singularity.css"><link rel="stylesheet" href="_embed.css">
+<style>
+.cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-16); margin: 0; padding: 0; list-style: none; }
+.cards > li { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-14); padding: var(--space-16); display: flex; flex-direction: column; gap: var(--space-12); min-width: 0; }
+.cards > li:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc(50% - var(--space-8)); }
+.vis { position: relative; height: 9.5rem; border-radius: var(--radius-10); background: var(--bg-page); border: 1px solid var(--border-subtle); display: flex; align-items: center; justify-content: center; gap: var(--space-12); overflow: hidden; }
+.cards h3 { margin: 0; font: 600 var(--text-heading-3-size)/1.2 var(--font-sans); }
+.cards p { margin: 0; color: var(--text-muted); font: 400 var(--text-body-sm-size)/1.45 var(--font-sans); }
+.more { all: unset; box-sizing: border-box; cursor: pointer; align-self: flex-start; display: inline-flex; align-items: center; gap: var(--space-4); font: 500 var(--text-caption-size) var(--font-mono); color: var(--text-muted); padding: var(--space-4) 0; }
+.more:hover { color: var(--text-primary); } .more:focus-visible { outline: 2px solid var(--text-link); outline-offset: 2px; }
+.more svg { width: .75rem; height: .75rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: transform .25s ease; }
+.more[aria-expanded="true"] svg { transform: rotate(180deg); }
+.trade { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .3s ease; }
+.trade.open { grid-template-rows: 1fr; }
+.trade > div { overflow: hidden; display: flex; flex-wrap: wrap; gap: var(--space-8); }
+.chip { display: inline-flex; gap: var(--space-8); align-items: baseline; padding: var(--space-4) var(--space-12); border: 1px solid var(--border-control); border-radius: var(--radius-full); font: 400 var(--text-caption-size)/1.4 var(--font-sans); color: var(--text-primary); }
+.chip i { font: 400 var(--text-caption-size) var(--font-mono); color: var(--text-muted); font-style: normal; }
+.chip.not { color: var(--text-muted); } .chip.not b { font-weight: 400; text-decoration: line-through; text-decoration-color: var(--border-strong); }
+.mono { font: 400 var(--text-caption-size) var(--font-mono); }
+.dim { color: var(--text-muted); }
+.pill { padding: var(--space-4) var(--space-12); border: 1px solid var(--border-control); border-radius: var(--radius-full); font: 400 var(--text-caption-size) var(--font-mono); color: var(--text-primary); background: var(--bg-card); }
+.sw { all: unset; box-sizing: border-box; cursor: pointer; font: 500 var(--text-caption-size) var(--font-mono); color: var(--text-primary); padding: var(--space-4) var(--space-12); border: 1px solid var(--border-control); border-radius: var(--radius-full); background: var(--bg-card); }
+.sw:hover { border-color: var(--text-primary); } .sw:focus-visible { outline: 2px solid var(--text-link); outline-offset: 2px; }
+.tag-corner { position: absolute; right: var(--space-8); top: var(--space-8); }
+
+.cards p.cost { display: flex; gap: var(--space-8); align-items: baseline; margin-top: auto; padding-top: var(--space-8); border-top: 1px solid var(--border-subtle); color: var(--text-primary); font: 400 var(--text-body-sm-size)/1.45 var(--font-sans); }
+.cards p.cost i { font: 400 var(--text-caption-size) var(--font-mono); color: var(--text-muted); font-style: normal; }
+/* 1 plain html */
+.fw { display: grid; grid-template-columns: auto 2.5rem auto; align-items: center; gap: var(--space-4); }
+.fw .src { display: flex; flex-direction: column; align-items: center; gap: var(--space-4); }
+.fw .fans { display: flex; flex-direction: column; gap: var(--space-8); }
+.fw .arr { height: 1px; background: var(--border-strong); position: relative; transform-origin: left; }
+.fw .arr:after { content: ""; position: absolute; right: -1px; top: -3px; border: 3px solid transparent; border-left: 5px solid var(--border-strong); }
+.fw .target { display: flex; align-items: center; gap: var(--space-8); opacity: .25; transition: opacity .4s ease; }
+.fw .target.on { opacity: 1; }
+.fw .target .pill { transition: border-color .4s ease; } .fw .target.on .pill { border-color: var(--ember-400); }
+.fw .fan { display: grid; grid-template-columns: 2.5rem auto; align-items: center; gap: var(--space-4); }
+
+/* 2 report */
+.dots { display: flex; gap: var(--space-8); }
+.dots i { width: .9rem; height: .9rem; border-radius: 50%; background: var(--status-success); display: block; transition: background .3s ease, transform .3s ease; }
+.dots i.bad { background: var(--status-danger); transform: scale(1.25); }
+.dots i.gone { background: var(--status-success); transform: none; }
+.flag { position: absolute; left: 50%; transform: translateX(-50%); bottom: var(--space-12); font: 400 var(--text-caption-size) var(--font-mono); color: var(--text-muted); text-align: center; white-space: nowrap; }
+.flag b { color: var(--status-danger); font-weight: 500; }
+.rep-ctl { position: absolute; top: var(--space-8); right: var(--space-8); display: flex; gap: var(--space-4); }
+.seg { all: unset; box-sizing: border-box; cursor: pointer; font: 500 var(--text-caption-size) var(--font-mono); color: var(--text-muted); padding: var(--space-4) var(--space-8); border: 1px solid var(--border-subtle); border-radius: var(--radius-full); }
+.seg[aria-pressed="true"] { color: var(--text-primary); border-color: var(--text-primary); } .seg:focus-visible { outline: 2px solid var(--text-link); outline-offset: 2px; }
+
+/* 3 compose */
+.cmp { display: flex; align-items: center; gap: var(--space-24); margin-top: var(--space-16); }
+.mst { display: flex; flex-direction: column; align-items: center; gap: var(--space-8); }
+.mst small, .mod small { font: 400 var(--text-caption-size) var(--font-mono); color: var(--text-muted); }
+.mod { width: 8rem; padding: var(--space-12); border: 1px solid var(--border-control); border-radius: var(--radius-14); background: var(--bg-card); display: flex; flex-direction: column; gap: var(--space-8); align-items: flex-start; }
+.mod .ln { height: .4rem; border-radius: 2px; background: var(--border-strong); width: 70%; } .mod .ln.s { width: 45%; }
+.mod .inst { display: flex; align-items: center; gap: var(--space-4); align-self: flex-end; }
+.mod .inst:before { content: ""; width: .6rem; height: .6rem; border: 1px dashed var(--ember-400); transform: rotate(45deg); }
+.cmpwire { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.cmp .sg-btn { transition: border-radius .3s ease, background .3s ease; }
+.cmp.v1 .sg-btn { border-radius: var(--radius-4); } .cmp.v2 .sg-btn { border-radius: var(--radius-full); }
+
+/* 4 tokens */
+.lay { display: flex; align-items: center; gap: var(--space-16); margin-top: var(--space-16); }
+.stack { display: flex; flex-direction: column; gap: var(--space-4); width: 11rem; }
+.stack div { height: 1.6rem; display: flex; align-items: center; justify-content: space-between; padding-inline: var(--space-8); border: 1px solid var(--border-control); border-radius: var(--radius-10); font: 400 var(--text-caption-size) var(--font-mono); color: var(--text-primary); background: var(--bg-card); transition: border-color .3s ease, background .3s ease; }
+.stack div.later { border-style: dashed; color: var(--text-disabled); border-color: var(--border-subtle); background: transparent; }
+.stack div.lit { border-color: var(--ember-400); }
+.sample { width: 5.5rem; height: 4rem; border-radius: var(--radius-10); border: 1px solid var(--border-control); padding: var(--space-8); display: flex; flex-direction: column; gap: var(--space-4); background: #0b0b0b; transition: background .4s ease, border-color .4s ease; }
+.sample.light { background: #f5f5f3; }
+.sample i { display: block; height: .35rem; border-radius: 2px; background: #5a5a5a; width: 80%; transition: background .4s ease; } .sample.light i { background: #b5b5b0; }
+.sample b { margin-top: auto; align-self: flex-start; width: 2.2rem; height: .9rem; border-radius: 99px; background: var(--ember-400); }
+
+/* 5 contrast */
+.ct { display: flex; gap: var(--space-24); align-items: flex-end; margin-top: var(--space-12); }
+.ctx { display: flex; flex-direction: column; align-items: center; gap: var(--space-8); }
+.ctx .filled { display: inline-flex; align-items: center; justify-content: center; height: var(--control-sm); padding-inline: var(--space-16); border-radius: var(--radius-full); background: var(--status-danger); color: var(--white-100); font: 500 var(--text-label-sm-size) var(--font-sans); }
+.num { font: 600 var(--text-body-sm-size) var(--font-mono); } .num small { font: 400 var(--text-caption-size) var(--font-mono); color: var(--text-muted); margin-left: var(--space-4); }
+.num.fail { color: var(--status-danger); }
+.ctx i { font: 400 var(--text-caption-size) var(--font-mono); color: var(--text-muted); font-style: normal; }
+/* 6 tokens */
+.acc { display: flex; gap: var(--space-8); margin-top: var(--space-16); } .acc .pill { transition: border-color .3s ease; } .acc .pill.ok { border-color: var(--status-success); } .acc .pill.ok::before { content: "\2713  "; color: var(--status-success); }
+.own { display: flex; align-items: center; gap: var(--space-24); margin-top: var(--space-16); }
+.own .file { display: flex; flex-direction: column; align-items: center; gap: var(--space-4); }
+.own .uses { display: flex; flex-direction: column; gap: var(--space-4); }
+.own .use { display: flex; align-items: center; gap: var(--space-8); }
+.own .use b { width: 3rem; height: .9rem; border-radius: 99px; background: var(--ember-400); transition: background .4s ease; }
+.own.alt .use b { background: var(--text-link); }
+.own .use small { font: 400 var(--text-caption-size) var(--font-mono); color: var(--text-muted); }
+/* 5 log (unused) */
+.log { display: flex; flex-direction: column; gap: var(--space-8); width: min(100%, 18rem); }
+.log div { display: grid; grid-template-columns: 4.6rem minmax(0, 1fr); gap: var(--space-8); align-items: center; }
+.log time { font: 400 var(--text-caption-size) var(--font-mono); color: var(--text-muted); }
+.stat { all: unset; box-sizing: border-box; cursor: pointer; justify-self: start; font: 500 var(--text-caption-size) var(--font-mono); padding: var(--space-4) var(--space-12); border-radius: var(--radius-full); border: 1px solid; transition: color .3s ease, border-color .3s ease; }
+.stat:focus-visible { outline: 2px solid var(--text-link); outline-offset: 2px; }
+.stat[data-s="confirmed"] { color: var(--status-success); border-color: var(--status-success); }
+.stat[data-s="assumed"] { color: var(--status-warning); border-color: var(--status-warning); }
+.stat[data-s="contested"] { color: var(--status-danger); border-color: var(--status-danger); }
+
+/* overrides */
+.track { display: flex; gap: var(--space-4); }
+.track span { font: 500 var(--text-caption-size) var(--font-mono); color: var(--text-disabled); padding: var(--space-4) var(--space-8); border-radius: var(--radius-full); border: 1px solid var(--border-subtle); transition: color .3s ease, border-color .3s ease; }
+.track span.on { color: var(--text-primary); border-color: var(--text-primary); }
+.scene { position: absolute; inset: 0; padding-top: 1.75rem; display: flex; align-items: center; justify-content: center; gap: var(--space-12); }
+.fade { transition: opacity .4s ease, transform .4s ease; }
+.hide { opacity: 0; transform: translateY(4px); pointer-events: none; }
+.big { font: 600 2.4rem/1 var(--font-sans); color: var(--text-primary); }
+.big small { font: 400 var(--text-caption-size) var(--font-mono); color: var(--text-muted); display: block; margin-top: var(--space-4); text-align: center; }
+.tiles { display: flex; gap: var(--space-8); }
+.tile { width: 4.5rem; height: 4.2rem; border-radius: var(--radius-10); border: 1px solid var(--border-control); background: var(--bg-card); padding: var(--space-8); display: flex; flex-direction: column; gap: var(--space-4); transition: opacity .4s ease; }
+.tile i { display: block; height: .35rem; border-radius: 2px; background: var(--border-strong); width: 80%; } .tile i.s { width: 50%; }
+.tile b { margin-top: auto; height: .9rem; width: 2.2rem; border-radius: 99px; background: var(--ember-400); } .tile u { margin-top: auto; align-self: flex-end; height: .9rem; width: 1.6rem; border-radius: 99px; background: var(--ember-400); }
+.replay { all: unset; box-sizing: border-box; cursor: pointer; position: absolute; right: var(--space-8); bottom: var(--space-8); width: 1.75rem; height: 1.75rem; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--border-subtle); color: var(--text-muted); background: var(--bg-card); }
+.replay:hover { color: var(--text-primary); border-color: var(--text-primary); } .replay:focus-visible { outline: 2px solid var(--text-link); outline-offset: 2px; }
+.replay svg { width: .875rem; height: .875rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.duo { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-16); width: 100%; padding: var(--space-16); align-self: stretch; align-items: start; }
+.duo > div { display: flex; flex-direction: column; gap: var(--space-8); align-items: flex-start; }
+.duo small { font: 400 var(--text-caption-size) var(--font-mono); color: var(--text-muted); margin-bottom: var(--space-4); }
+.duo .pill { display: inline-flex; align-items: center; gap: var(--space-8); }
+.duo .pill::before { content: "\2715"; color: var(--status-danger); font-size: 11px; }
+.duo .pill[data-ok="1"]::before { content: "\2713"; color: var(--status-success); }
+.cards.ov > li { cursor: default; }
+@media (max-width: 44rem) { .cards { grid-template-columns: 1fr; } .cards > li:last-child:nth-child(odd) { width: auto; } }
+@media (prefers-reduced-motion: reduce) { .fade, .tile, .sample { transition: none; } }
+</style></head>
+<body>
+<ul class="cards" id="cards"></ul>
+<script>
+(function () {
+  var ul = document.getElementById("cards"), calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var set = (location.search.match(/set=(\w+)/) || [])[1] || "decisions";
+  var CHEV = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg>';
+  var REPLAY = '<button class="replay" type="button" aria-label="Replay" title="Replay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v5h-5"/></svg></button>';
+  function $(h) { var d = document.createElement("div"); d.innerHTML = h.trim(); return d.firstChild; }
+  function card(title, line, vis, trade) {
+    var li = document.createElement("li");
+    li.innerHTML = '<div class="vis"></div><h3></h3><p></p>';
+    li.querySelector("h3").textContent = title; li.querySelector("p").textContent = line;
+    li.querySelector(".vis").appendChild(vis);
+    if (trade) {
+      trade.filter(function (r) { return !r[2]; }).forEach(function (r) { var k = $('<p class="cost"><i></i><span></span></p>'); k.querySelector("i").textContent = r[0]; k.querySelector("span").textContent = r[1]; li.appendChild(k); });
+    }
+    ul.appendChild(li); return li;
+  }
+
+  if (set === "decisions") {
+    /* 1 plain html */
+    var v1 = $('<div class="fw"><div class="src"><button class="sg-btn sg-btn--primary sg-btn--sm" type="button" tabindex="-1">Save</button><span class="mono dim">HTML + CSS + JS</span></div><div class="fans" style="grid-column:2/4"></div></div>');
+    var fans = v1.querySelector(".fans"), tg = [];
+    ["Vue", "React", "Any framework"].forEach(function (n) { var f = $('<div class="fan"><span class="arr"></span><span class="target"><span class="pill"></span></span></div>'); f.querySelector(".pill").textContent = n; fans.appendChild(f); tg.push(f.querySelector(".target")); });
+    function fanRun() { tg.forEach(function (t) { t.classList.remove("on"); }); tg.forEach(function (t, i) { setTimeout(function () { t.classList.add("on"); }, calm ? 0 : 500 + i * 450); }); }
+    card("Plain HTML, CSS and JS over any framework", "Easier to test, lighter to maintain, and other teams could rebuild it in their own framework.", v1, [["Not", "Starting with a framework like Vue or React", 1], ["Cost", "No framework package yet"]]);
+    fanRun(); setInterval(fanRun, 6000);
+
+    /* 2 report */
+    var v2 = $('<div style="display:contents"><div class="rep-ctl"><button class="seg" type="button" aria-pressed="false" data-m="quiet">Fix quietly</button><button class="seg" type="button" aria-pressed="true" data-m="report">Tell the designer</button></div><div class="dots"><i></i><i></i><i></i><i class="bad"></i><i></i><i></i></div><div class="flag"></div></div>');
+    var dots = v2.querySelector(".dots").children, flag = v2.querySelector(".flag"), segs = [].slice.call(v2.querySelectorAll(".seg"));
+    function mode(m) { segs.forEach(function (x) { x.setAttribute("aria-pressed", x.dataset.m === m); }); dots[3].className = m === "report" ? "bad" : "gone"; flag.innerHTML = m === "report" ? "<b>3.08 : 1</b> flagged. The designer decides." : "Nobody knows it failed."; }
+    segs.forEach(function (x) { x.addEventListener("click", function () { mode(x.dataset.m); }); }); mode("report");
+    card("Report failures instead of fixing them silently", "The designer hears about a failing check first. Nothing is fixed quietly.", v2, [["Not", "Fixing it quietly", 1], ["Cost", "Fixes wait for the designer"]]);
+
+    /* 3 compose */
+    var v3 = $('<div class="cmp v1"><div class="mst"><button class="sg-btn sg-btn--primary sg-btn--sm" type="button" tabindex="-1">Button</button><small>component</small></div><div class="mod"><span class="ln"></span><span class="ln s"></span><div class="inst"><button class="sg-btn sg-btn--primary sg-btn--sm" type="button" tabindex="-1">Confirm</button></div><small>Modal</small></div></div>');
+    var ch = $('<button class="sw tag-corner" type="button">Change the Button</button>'), cm = v3, st = 1;
+    ch.addEventListener("click", function () { st = st === 1 ? 2 : 1; cm.className = "cmp v" + st; });
+    var l3 = card("Reuse parts, never rebuild them", "The modal, toast and pagination use the real Button, so one change updates all of them. The date picker does not yet.", v3, [["Not", "A new component for every request", 1], ["Cost", "Saying no to \u201Cjust one more variant\u201D"]]);
+    l3.querySelector(".vis").appendChild(ch);
+
+    /* 4 accessibility */
+    var v5 = $('<div class="acc"><span class="pill">Contrast</span><span class="pill">Focus ring</span><span class="pill">Keyboard</span></div>');
+    var run5 = $('<button class="sw tag-corner" type="button">Run checks</button>');
+    function runAcc() { [].forEach.call(v5.children, function (p, i) { p.classList.remove("ok"); setTimeout(function () { p.classList.add("ok"); }, calm ? 0 : 400 + i * 500); }); }
+    run5.addEventListener("click", runAcc);
+    var l5 = card("Check accessibility on every component", "Contrast, focus rings and keyboard use are checked as each component is built.", v5, [["Not", "Checking at the end", 1], ["Cost", "Slower first drafts"]]);
+    l5.querySelector(".vis").appendChild(run5); runAcc();
+
+    /* 5 designers own tokens */
+    var v6 = $('<div class="own"><div class="file"><span class="pill">tokens.json</span><small class="mono dim">owned by designers</small></div><div class="uses"><div class="use"><b></b><small>Design</small></div><div class="use"><b></b><small>Code</small></div><div class="use"><b></b><small>AI</small></div></div></div>');
+    var swc = $('<button class="sw tag-corner" type="button">Change a token</button>'), on6 = false;
+    swc.addEventListener("click", function () { on6 = !on6; v6.classList.toggle("alt", on6); });
+    var l6 = card("Designers own the tokens", "Designers maintain the token file, not developers, so nothing drifts.", v6, [["Not", "Developers maintaining tokens", 1], ["Cost", "Takes time to maintain"]]);
+    l6.querySelector(".vis").appendChild(swc);
+  } else {
+    ul.className = "cards ov";
+    function ov(title, labels, scene, line) {
+      var v = $('<div style="display:contents"></div>'), tr = $('<div class="track"><span>Claude</span><span>I said</span><span>Result</span></div>'), li, step = 0, timer = null, spans = tr.children;
+      var sc = scene(); v.appendChild(sc.el);
+      v.appendChild($(REPLAY));
+      var tag = $('<div style="position:absolute;left:var(--space-8);top:var(--space-8)"></div>'); tag.appendChild(tr); v.appendChild(tag);
+      function go(n) { step = n; for (var i = 0; i < 3; i++) spans[i].classList.toggle("on", i <= n); sc.set(n); }
+      function play() { clearInterval(timer); if (calm) { go(2); return; } go(0); timer = setInterval(function () { if (step < 2) go(step + 1); else clearInterval(timer); }, 1700); }
+      v.querySelector(".replay").addEventListener("click", play);
+      li = card(title, line, v, null); play(); return li;
+    }
+    function lay(a) { var d = $('<div class="scene"></div>'); a.forEach(function (n) { d.appendChild(n); }); return d; }
+    function duo(title, line, left, right) {
+      var v = $('<div class="duo"><div><small>Claude</small></div><div><small>Me</small></div></div>');
+      left.forEach(function (n) { v.children[0].appendChild(n); }); right.forEach(function (n) { v.children[1].appendChild(n); });
+      card(title, line, v, null);
+    }
+    var row = function (t, ok) { var r = $('<span class="pill"></span>'); r.textContent = t; r.dataset.ok = ok; return r; };
+    duo("Strict rules, I wanted flexibility", "Claude made a card sit only on a panel. I wanted flexibility, so it also sits on the page.",
+      [row("card on panel", "1"), row("card on page", "0")], [row("card on panel", "1"), row("card on page", "1")]);
+    duo("Scripts that keep Claude in check", "Claude made up tokens, removed ones developers used, and fixed bugs silently. Now strict scripts block, ask and log.",
+      [row("made-up token", "0"), row("token removed", "0"), row("bug fixed quietly", "0")], [row("made-up token blocked", "1"), row("removal needs approval", "1"), row("fix logged and shared", "1")]);
+  }
+})();
+</script><script src="_embed.js?v=8"></script></body></html>

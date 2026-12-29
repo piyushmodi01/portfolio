@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en" data-theme="accretion" data-mode="dark">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>What the scripts check</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../dist/tokens.css"><link rel="stylesheet" href="../dist/singularity.css"><link rel="stylesheet" href="_embed.css">
+<style>
+body { padding: var(--space-24); }
+.tabs { position: relative; display: flex; gap: var(--space-4); margin-bottom: var(--space-16); border-bottom: 1px solid var(--border-subtle); overflow-x: auto; scrollbar-width: none; }
+.tab { all: unset; box-sizing: border-box; cursor: pointer; padding: var(--space-12) var(--space-16); font: 500 var(--text-label-md-size)/1 var(--font-sans); color: var(--text-muted); transition: color .25s ease; white-space: nowrap; }
+.tab:hover { color: var(--text-primary); }
+.tab:focus-visible { outline: 2px solid var(--text-link); outline-offset: -2px; border-radius: var(--radius-4); }
+.tab[aria-selected="true"] { color: var(--text-primary); }
+.ind { position: absolute; left: 0; bottom: 0; height: 2px; width: 0; background: var(--text-primary); border-radius: var(--radius-full) var(--radius-full) 0 0; transition: transform .3s cubic-bezier(.2,.7,.2,1), width .3s cubic-bezier(.2,.7,.2,1); pointer-events: none; }
+.stage { position: relative; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-20); padding: clamp(18px, 3vw, 32px); padding-bottom: clamp(44px, 5vw, 56px); min-height: 25rem; }
+.slide { display: none; } .slide.on { display: block; }
+.q { margin: 0 0 var(--space-20); font: 600 var(--text-heading-3-size)/1.2 var(--font-sans); letter-spacing: -0.01em; }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr) minmax(0, 1fr); gap: var(--space-16); align-items: stretch; }
+.colh { margin: 0 0 var(--space-8); font: 400 var(--text-caption-size) var(--font-mono); color: var(--text-muted); }
+.cbox { background: var(--bg-page); border: 1px solid var(--border-subtle); border-radius: var(--radius-14); padding: var(--space-16); min-height: 15rem; display: flex; flex-direction: column; justify-content: center; }
+.under { background: var(--bg-page); border: 1px solid var(--border-subtle); border-radius: var(--radius-14); padding: var(--space-20); display: flex; flex-direction: column; justify-content: center; gap: var(--space-12); min-height: 15rem; }
+.log { background: var(--bg-page); border: 1px solid var(--border-subtle); border-radius: var(--radius-14); padding: var(--space-16); font: 400 var(--text-caption-size)/1.65 var(--font-mono); color: var(--text-muted); min-height: 15rem; display: flex; flex-direction: column; gap: var(--space-4); }
+.log .cmd { color: var(--ember-400); }
+.ln { display: flex; gap: var(--space-8); align-items: baseline; opacity: 0; transform: translateY(6px); animation: lnin .4s ease forwards; }
+@keyframes lnin { to { opacity: 1; transform: none; } }
+.ln .ic { width: 1rem; flex: none; font-weight: 700; }
+.ln.ok .ic { color: var(--status-success); } .ln.bad .ic { color: var(--status-danger); } .ln.bad { color: var(--text-primary); } .ln.ok { color: var(--text-primary); }
+.ln small { color: var(--text-muted); } .ln .fx { color: var(--status-success); }
+.sum { margin-top: auto; padding-top: var(--space-8); font: 600 var(--text-body-size)/1 var(--font-mono); color: var(--status-success); opacity: 0; transition: opacity .5s ease; }
+.sum.show { opacity: 1; } .sum small { font-weight: 400; color: var(--text-muted); margin-left: var(--space-8); }
+.ring-ok { outline: 2px solid var(--status-success); outline-offset: 4px; border-radius: var(--radius-10); } .ring-bad { outline: 2px solid var(--status-danger); outline-offset: 4px; border-radius: var(--radius-10); }
+.under [data-ring] { transition: outline-color .3s ease, outline-offset .3s ease; }
+.m-title { margin: 0; font: 600 var(--text-heading-3-size)/1.2 var(--font-sans); color: var(--text-primary); }
+.m-body { margin: 0; font: 400 var(--text-body-size)/1.45 var(--font-sans); }
+.m-row { display: flex; gap: var(--space-8); margin-top: var(--space-8); }
+.code { margin: 0; white-space: pre; overflow-x: auto; font: 400 var(--text-caption-size)/1.8 var(--font-mono); color: var(--text-muted); }
+.code .row { display: block; padding: 1px var(--space-8); border-radius: var(--radius-4); border-left: 2px solid transparent; transition: background .3s ease, border-color .3s ease; }
+.code .row.scan { background: color-mix(in srgb, var(--text-primary) 8%, transparent); border-color: var(--text-muted); }
+.code .row.hit { background: color-mix(in srgb, var(--status-danger) 16%, transparent); border-color: var(--status-danger); color: var(--text-primary); }
+.code .row.fixed { background: color-mix(in srgb, var(--status-success) 14%, transparent); border-color: var(--status-success); color: var(--text-primary); }
+.up { padding: 13px; background: #c94a0c; color: #ffffff; border-radius: var(--radius-14); transition: background .4s ease, color .4s ease, padding .4s ease; }
+.up.fixed { padding: var(--space-12); background: var(--fill-primary); color: var(--text-on-primary); }
+.up b { display: block; font: 600 var(--text-label-lg-size)/1.2 var(--font-sans); } .up small { display: block; margin-top: 2px; color: #9b9ba3; transition: color .4s ease; } .up.fixed small { color: color-mix(in srgb, var(--text-on-primary) 80%, transparent); }
+.mx { display: grid; grid-template-columns: 5.5rem repeat(5, minmax(0, 1fr)); gap: var(--space-8); align-items: center; }
+.mx .h { font: 400 var(--text-caption-size) var(--font-mono); color: var(--text-muted); text-align: center; } .mx .v { font: 400 var(--text-caption-size) var(--font-mono); color: var(--text-primary); }
+.cell { position: relative; display: flex; justify-content: center; } .cell .mk { position: absolute; right: -2px; top: -7px; width: 1rem; height: 1rem; border-radius: 50%; display: grid; place-items: center; font: 700 10px var(--font-mono); opacity: 0; transform: scale(.4); transition: all .25s ease; background: var(--status-success); color: var(--bg-page); }
+.cell.ok .mk { opacity: 1; transform: none; } .cell.bad .mk { opacity: 1; transform: none; background: var(--status-danger); }
+.bars { display: grid; gap: var(--space-12); }
+.bar { display: grid; grid-template-columns: 9rem minmax(0, 1fr) 2.5rem; gap: var(--space-12); align-items: center; font: 400 var(--text-caption-size) var(--font-mono); color: var(--text-muted); }
+.bar .t { height: 10px; background: var(--bg-page); border-radius: var(--radius-full); overflow: hidden; } .bar .f { display: block; height: 100%; width: 0; background: var(--status-danger); border-radius: var(--radius-full); transition: width 1s cubic-bezier(.2,.7,.2,1); } .bar b { color: var(--text-primary); text-align: right; }
+.mp { background: #f6f7f9; border-radius: 8px; padding: 14px; display: flex; flex-direction: column; gap: 8px; color: #1a1a1a; font: 13px Arial, sans-serif; } .mph { font: 700 15px Arial, sans-serif; } .mpi { background: #fff; border: 1px solid #d0d5dd; border-radius: 4px; padding: 7px 10px; color: #555; } .mpb { align-self: flex-start; border: 0; background: #3b82f6; color: #fff; border-radius: 4px; padding: 7px 14px; font: 600 13px Arial, sans-serif; } .mp.fixed { background: var(--bg-card); color: var(--text-primary); font-family: var(--font-sans); } .mp.fixed .mph { font-family: var(--font-sans); } .mp.fixed .mpi { background: var(--bg-page); border-color: var(--border-control); border-radius: var(--radius-10); color: var(--text-muted); } .mp.fixed .mpb { background: var(--fill-primary); color: var(--text-on-primary); border-radius: var(--radius-full); }
+.big { font: 600 clamp(48px, 7vw, 84px)/1 var(--font-mono); letter-spacing: -0.04em; color: var(--status-danger); transition: color .4s ease; } .big.good { color: var(--status-success); }
+.big small { display: block; margin-top: var(--space-8); font: 400 var(--text-caption-size) var(--font-mono); color: var(--text-muted); letter-spacing: 0; }
+.wire { display: grid; gap: 7px; } .wire i { display: block; height: 9px; border-radius: 3px; background: var(--border-subtle); } .wire i.off { background: var(--status-danger); animation: pulse 1.2s ease-in-out infinite alternate; } @keyframes pulse { to { opacity: .45; } }
+.replay { position: absolute; right: var(--space-16); bottom: var(--space-12); all: unset; box-sizing: border-box; cursor: pointer; width: 2rem; height: 2rem; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--border-subtle); color: var(--text-muted); position: absolute; right: var(--space-16); bottom: var(--space-12); transition: all .25s ease; }
+.replay:hover { color: var(--text-primary); border-color: var(--text-primary); } .replay:focus-visible { outline: 2px solid var(--text-link); outline-offset: 2px; } .replay svg { width: 1rem; height: 1rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: transform .5s ease; } .replay:active svg { transform: rotate(-200deg); }
+@media (max-width: 64rem) { .two, .two.st { grid-template-columns: minmax(0, 1fr); } .under, .log, .cbox { min-height: 0; } .mx { grid-template-columns: 4rem repeat(5, minmax(0, 1fr)); } .mx .sg-btn { padding-inline: 5px; } .bar { grid-template-columns: 6rem minmax(0, 1fr) 2rem; } }
+.mx { column-gap: var(--space-16); row-gap: var(--space-16); } .mx .cell { min-width: 0; } .mx .cell .sg-btn { width: 100%; min-width: 0; padding-inline: 0; justify-content: center; } .mx .h { font-size: 11px; }
+@media (min-width: 64.01rem) { .two.st { grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr) minmax(0, 1fr); } }
+</style></head>
+<body>
+<div class="tabs" role="tablist" id="tabs" aria-label="Checks"></div>
+<div class="stage" id="stage">
+  <section class="slide" data-t="Tokens" id="s0" role="tabpanel" aria-labelledby="t0">
+    <p class="q">Does the text read, and does it use the tokens?</p>
+    <div class="two">
+      <div><p class="colh">The UI</p><div class="under"><h3 class="m-title" data-ring id="c-title">Delete this team?</h3><p class="m-body" data-ring id="c-body">This removes the team and its members. It cannot be undone.</p><div class="m-row"><button class="sg-btn sg-btn--secondary sg-btn--md" type="button" tabindex="-1">Cancel</button><button class="sg-btn sg-btn--primary sg-btn--md" type="button" tabindex="-1" data-ring id="c-btn">Delete team</button></div></div></div>
+      <div><p class="colh">The code</p><div class="cbox"><pre class="code" id="code0"></pre></div></div>
+      <div><p class="colh">The check</p><div class="log" id="l0"></div></div>
+    </div>
+  </section>
+  <section class="slide" data-t="States" id="s1" role="tabpanel" aria-labelledby="t1">
+    <p class="q">Is every state there?</p>
+    <div class="two st">
+      <div><p class="colh">The UI</p><div class="under"><div class="mx" id="mx"></div></div></div>
+      <div><p class="colh">The code</p><div class="cbox"><pre class="code" id="code2"></pre></div></div>
+      <div><p class="colh">The check</p><div class="log" id="l2"></div></div>
+    </div>
+  </section>
+  <section class="slide" data-t="Pages" id="s2" role="tabpanel" aria-labelledby="t2">
+    <p class="q">Does a page built by AI follow the rules?</p>
+    <div class="two">
+      <div><p class="colh">team-settings.html, built with no system</p><div class="under"><div class="mp" id="mp"><div class="mph">Team settings</div><div class="mpi" data-ring id="mpi">Design Platform</div><button class="mpb" id="mpb" data-ring type="button" tabindex="-1">Save changes</button></div><div class="big" id="big">0<small id="bigl">findings</small></div></div></div>
+      <div><p class="colh">The code</p><div class="cbox"><pre class="code" id="code3"></pre></div></div>
+      <div><p class="colh">The check</p><div class="log" id="l3"></div></div>
+    </div>
+  </section>
+  <button class="replay" id="replay" type="button" aria-label="Replay this check" title="Replay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v5h-5"/></svg></button>
+</div>
+<script src="../dist/tokens.js"></script><script src="../dist/singularity.js"></script>
+<script>
+(function () {
+  var slides = [].slice.call(document.querySelectorAll(".slide")), tabsEl = document.getElementById("tabs"), btns = [], cur = 0, timers = [], calm = matchMedia("(prefers-reduced-motion: reduce)").matches, token = 0;
+  function at(ms, fn) { var my = token; timers.push(setTimeout(function () { if (my === token) fn(); }, calm ? 0 : ms)); }
+  function stopAll() { token++; timers.forEach(clearTimeout); timers = []; }
+  function esc(t) { return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
+  function line(box, cls, ic, html) { var d = document.createElement("div"); d.className = "ln " + cls; d.innerHTML = '<span class="ic">' + ic + "</span><span>" + html + "</span>"; box.appendChild(d); return d; }
+  function cmd(box, t) { var d = document.createElement("div"); d.className = "ln cmd"; d.innerHTML = "<span>$ " + esc(t) + "</span>"; box.appendChild(d); }
+  var cv = document.createElement("canvas"); cv.width = cv.height = 1; var cx = cv.getContext("2d", { willReadFrequently: true });
+  function rgb(css) { cx.clearRect(0, 0, 1, 1); cx.fillStyle = "#000"; cx.fillStyle = css; cx.fillRect(0, 0, 1, 1); var d = cx.getImageData(0, 0, 1, 1).data; return [d[0], d[1], d[2]]; }
+  function lum(c) { var a = c.map(function (v) { v /= 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); }); return .2126 * a[0] + .7152 * a[1] + .0722 * a[2]; }
+  function ratio(a, b) { var x = lum(a), y = lum(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); }
+  function probe(prop, val) { var p = document.createElement("i"); p.style[prop] = val; document.body.appendChild(p); var c = getComputedStyle(p)[prop]; document.body.removeChild(p); return c; }
+  function cssVar(name) { return rgb(probe("color", "var(" + name + ")")); }
+  function ring(el, k) { el.classList.remove("ring-ok", "ring-bad"); if (k) el.classList.add(k === "ok" ? "ring-ok" : "ring-bad"); }
+  function sumTo(id, html) { var s = document.getElementById(id); s.innerHTML = html; requestAnimationFrame(function () { s.classList.add("show"); }); }
+
+  function codeBox(el, rows) { el.innerHTML = rows.map(function (r, i) { return '<span class="row" data-r="' + i + '">' + esc(r) + "</span>"; }).join(""); return [].slice.call(el.querySelectorAll(".row")); }
+  function mk(rows, k, cls) { rows.forEach(function (r) { r.classList.remove("scan"); }); if (cls) rows[k].classList.add(cls); }
+  /* 1. tokens */
+  var C0 = [".dialog h3 { color: var(--text-primary); }", ".dialog p  { color: #6f6f78; }", ".dialog .btn {", "  background: #c94a0c;", "  color: #ffffff; }"];
+  function pTokens() {
+    var L = document.getElementById("l0"), t = document.getElementById("c-title"), b = document.getElementById("c-body"), bt = document.getElementById("c-btn");
+    L.innerHTML = ""; [t, b, bt].forEach(function (e) { ring(e, null); }); b.style.color = "color-mix(in srgb, var(--text-primary) 30%, var(--bg-card))";
+    bt.style.background = "#c94a0c"; bt.style.color = "#ffffff"; bt.style.borderColor = "#c94a0c";
+    var rows = codeBox(document.getElementById("code0"), C0); cmd(L, "check: tokens on this dialog");
+    var card = cssVar("--bg-card");
+    at(500, function () { mk(rows, 0, "scan"); }); at(900, function () { mk(rows, 0, "fixed"); ring(t, "ok"); var r = ratio(cssVar("--text-primary"), card); line(L, "ok", "✓", "Title contrast <small>" + r.toFixed(1) + ":1</small>"); });
+    at(1600, function () { mk(rows, 1, "scan"); }); at(2000, function () { mk(rows, 1, "hit"); ring(b, "bad"); var r = ratio(rgb(probe("color", b.style.color)), card); line(L, "bad", "✗", "Body contrast <small>" + r.toFixed(1) + ":1, needs 4.5</small>"); });
+    at(3000, function () { b.style.color = "var(--text-muted)"; ring(b, "ok"); rows[1].textContent = ".dialog p  { color: var(--text-muted); }"; mk(rows, 1, "fixed"); var r = ratio(cssVar("--text-muted"), card); line(L, "ok", "✓", "Fixed <small>" + r.toFixed(1) + ":1</small>"); });
+    at(3900, function () { mk(rows, 2, "scan"); }); at(4300, function () { rows.forEach(function (x) { x.classList.remove("scan"); }); rows[3].classList.add("hit"); rows[4].classList.add("hit"); ring(bt, "bad"); line(L, "bad", "✗", "Raw values <small>#c94a0c, #ffffff</small>"); });
+    at(5300, function () { rows[3].textContent = "  background: var(--fill-primary);"; rows[4].textContent = "  color: var(--text-on-primary); }"; [3, 4].forEach(function (i) { rows[i].classList.remove("hit"); rows[i].classList.add("fixed"); }); bt.style.background = ""; bt.style.color = ""; bt.style.borderColor = ""; ring(bt, "ok"); line(L, "ok", "✓", "Fixed <small>use the token</small>"); });
+    at(6200, function () { L.insertAdjacentHTML("beforeend", '<div class="sum" id="su0"></div>'); sumTo("su0", '1320/1320<small>checks pass</small>'); });
+  }
+  /* 3. states */
+  var VARS = ["primary", "secondary", "ghost", "danger"], STS = [["default", ""], ["hover", "hover"], ["pressed", "pressed"], ["focus", "focus"], ["disabled", "disabled"]];
+  var C2 = [".sg-btn--secondary:hover { … }", ".sg-btn--secondary:active { … }", ".sg-btn--secondary:focus-visible { … }", ".sg-btn--secondary:disabled { … }"];
+  function buildMx() {
+    var mx = document.getElementById("mx"); mx.innerHTML = '<span></span>' + STS.map(function (s) { return '<span class="h">' + s[0] + "</span>"; }).join("");
+    VARS.forEach(function (v) { mx.insertAdjacentHTML("beforeend", '<span class="v">' + v + "</span>"); STS.forEach(function (s) { var a = s[1] && s[1] !== "disabled" ? ' data-state="' + s[1] + '"' : "", d = s[1] === "disabled" ? " disabled" : "";
+      mx.insertAdjacentHTML("beforeend", '<span class="cell" data-v="' + v + '" data-s="' + s[0] + '"><button class="sg-btn sg-btn--' + v + ' sg-btn--sm" type="button" tabindex="-1"' + a + d + '>Save</button><span class="mk">✓</span></span>'); }); });
+  }
+  function pStates() {
+    var L = document.getElementById("l2"); L.innerHTML = ""; buildMx(); cmd(L, "check: every variant has every state");
+    var rows = codeBox(document.getElementById("code2"), C2); rows[1].textContent = "/* .sg-btn--secondary:active removed */"; rows[1].classList.add("hit");
+    var cells = [].slice.call(document.querySelectorAll("#mx .cell")), gap = document.querySelector('#mx .cell[data-v="secondary"][data-s="pressed"] button'); gap.setAttribute("data-state", "none");
+    VARS.forEach(function (v, vi) { at(500 + vi * 900, function () { var row = cells.filter(function (c) { return c.dataset.v === v; });
+      row.forEach(function (c, k) { setTimeout(function () { var bad = v === "secondary" && c.dataset.s === "pressed"; c.classList.add(bad ? "bad" : "ok"); if (bad) c.querySelector(".mk").textContent = "���"; }, calm ? 0 : k * 110); });
+      setTimeout(function () { if (v === "secondary") line(L, "bad", "✗", "secondary has pressed <small>missing. Planted fault</small>"); else line(L, "ok", "✓", v + " <small>5 of 5 states</small>"); }, calm ? 0 : 600); }); });
+    at(500 + VARS.length * 900 + 500, function () { gap.setAttribute("data-state", "pressed"); rows[1].textContent = C2[1]; rows[1].classList.remove("hit"); rows[1].classList.add("fixed"); var c = document.querySelector('#mx .cell[data-v="secondary"][data-s="pressed"]'); c.classList.remove("bad"); c.classList.add("ok"); c.querySelector(".mk").textContent = "✓"; line(L, "ok", "✓", "Fix: pressed rule restored <small>secondary 5 of 5</small>"); });
+    at(500 + VARS.length * 900 + 1500, function () { L.insertAdjacentHTML("beforeend", '<div class="sum" id="su2"></div>'); sumTo("su2", "78/78<small>Button checks</small>"); });
+  }
+  /* 4. pages */
+  var RULES = [["raw-colour", 25], ["hover-only", 4], ["raw-px", 1], ["missing-stylesheets", 1]];
+  var C3 = ['<button style="background:#3b82f6">', "input { border: 1px solid #d0d5dd; }", ".btn:hover { background: #2563eb; }", "body { padding: 6px; }", "<!-- no singularity.css -->"];
+  var C3F = ['<button class="sg-btn sg-btn--primary">', "input { /* sg-field */ }", ".sg-btn { … } /* hover in a media query */", "body { padding: var(--space-8); }", '<link rel="stylesheet" href="singularity.css">'];
+  function pPages() {
+    var L = document.getElementById("l3"), big = document.getElementById("big"), bl = document.getElementById("bigl"), mp = document.getElementById("mp"), mpb = document.getElementById("mpb"), mpi = document.getElementById("mpi");
+    L.innerHTML = ""; mp.className = "mp"; ring(mpb, null); ring(mpi, null); big.className = "big"; big.firstChild.nodeValue = "0"; bl.textContent = "findings";
+    var rows = codeBox(document.getElementById("code3"), C3); cmd(L, "check_page: team-settings.html"); var total = 0;
+    RULES.forEach(function (r, i) { at(500 + i * 650, function () { total += r[1]; big.firstChild.nodeValue = total; rows[i].classList.add("hit"); if (i === 0) { ring(mpb, "bad"); ring(mpi, "bad"); } line(L, "bad", "✗", r[0] + " <small>" + r[1] + " found</small>"); if (i === 3) rows[4].classList.add("hit"); }); });
+    var t = 500 + RULES.length * 650 + 700;
+    at(t, function () { line(L, "ok", "…", "Fixing " + total + " findings <small>one by one</small>"); L.lastChild.querySelector(".ic").style.animation = "pulse 0.6s ease-in-out infinite alternate"; });
+    var left = total || 31;
+    for (var k = 1; k <= 10; k++) (function (k) { at(t + 400 + k * 260, function () { var v = Math.round(31 * (1 - k / 10)); big.firstChild.nodeValue = v; }); })(k);
+    at(t + 3200, function () {
+      rows.forEach(function (x, i) { x.textContent = C3F[i]; x.classList.remove("hit"); x.classList.add("fixed"); });
+      mp.classList.add("fixed"); ring(mpb, "ok"); ring(mpi, "ok"); big.firstChild.nodeValue = "0"; big.classList.add("good"); bl.textContent = "findings";
+      line(L, "ok", "✓", "All fixed. <small>31 to 0</small>"); L.insertAdjacentHTML("beforeend", '<div class="sum" id="su3"></div>'); sumTo("su3", "29 pages<small>in the docs site, 0 with issues</small>");
+    });
+  }
+  var PLAY = [pTokens, pStates, pPages], ind = document.createElement("span");
+  ind.className = "ind"; tabsEl.appendChild(ind);
+  function place() { var b = btns[cur]; ind.style.width = b.offsetWidth + "px"; ind.style.transform = "translateX(" + b.offsetLeft + "px)"; }
+  slides.forEach(function (s, i) { var b = document.createElement("button"); b.type = "button"; b.className = "tab"; b.id = "t" + i; b.setAttribute("role", "tab"); b.setAttribute("aria-controls", s.id); b.textContent = s.dataset.t; b.addEventListener("click", function () { go(i); }); tabsEl.insertBefore(b, ind); btns.push(b); });
+  function mark() { slides.forEach(function (s, k) { s.classList.toggle("on", k === cur); }); btns.forEach(function (b, k) { b.setAttribute("aria-selected", k === cur ? "true" : "false"); b.tabIndex = k === cur ? 0 : -1; }); place(); }
+  function go(i, focus) { cur = (i + slides.length) % slides.length; stopAll(); mark(); if (focus) btns[cur].focus(); PLAY[cur](); }
+  window.addEventListener("resize", place);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
+  document.getElementById("replay").addEventListener("click", function () { go(cur); });
+  tabsEl.addEventListener("keydown", function (e) { var k = e.key; if (k === "ArrowRight") go(cur + 1, true); else if (k === "ArrowLeft") go(cur - 1, true); else if (k === "Home") go(0, true); else if (k === "End") go(slides.length - 1, true); else return; e.preventDefault(); });
+  var started = false; function start() { if (started) return; started = true; go(0); }
+  window.addEventListener("message", function (e) { if (e.data && e.data.sgPlay === true) start(); });
+  if (window.parent === window || calm) start(); else { cur = 0; mark(); }
+})();
+</script><script src="_embed.js?v=8"></script></body></html>

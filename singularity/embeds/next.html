@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en" data-theme="accretion" data-mode="dark">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>What is next</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../dist/tokens.css"><link rel="stylesheet" href="../dist/singularity.css"><link rel="stylesheet" href="_embed.css">
+<style>
+.line { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-8); margin: var(--space-24) 0 var(--space-8); padding: 0; list-style: none; }
+.line::before { content: ""; position: absolute; left: 16.67%; right: 16.67%; top: 2.25rem; border-top: 1px dashed var(--border-strong); }
+.line li { position: relative; display: flex; flex-direction: column; align-items: center; gap: var(--space-8); text-align: center; color: var(--text-disabled); }
+.logo { width: 4.5rem; height: 4.5rem; display: grid; place-items: center; border-radius: var(--radius-full); background: var(--bg-card); border: 1px solid var(--border-subtle); }
+.logo svg { width: 2rem; height: 2rem; } .logo svg[viewBox="0 0 24 24"]:not([fill="none"]) { fill: currentColor; }
+.line b { font: 600 var(--text-label-md-size)/1.2 var(--font-sans); }
+.line span { font: 400 var(--text-caption-size) var(--font-mono); }
+.line li.on { color: var(--text-primary); }
+.line li.on .logo { border-color: var(--text-primary); box-shadow: 0 0 1.5rem color-mix(in srgb, var(--ember-400) 55%, transparent), 0 0 0.25rem color-mix(in srgb, var(--ember-400) 60%, transparent); animation: glow 2.8s ease-in-out infinite alternate; }
+.line li.on span { color: var(--text-primary); }
+@keyframes glow { from { box-shadow: 0 0 0.75rem color-mix(in srgb, var(--ember-400) 35%, transparent); } to { box-shadow: 0 0 1.75rem color-mix(in srgb, var(--ember-400) 65%, transparent); } }
+@media (max-width: 30rem) { .logo { width: 3.25rem; height: 3.25rem; } .logo svg { width: 1.5rem; height: 1.5rem; } .line::before { top: 1.625rem; } }
+</style></head>
+<body>
+<ol class="line" aria-label="Libraries">
+<li class="on"><div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg></div><b>HTML, CSS, JS library</b><span>Step 1</span></li>
+<li class=""><div class="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.25l6.75 6.637V2L12 1.25zm0 0l-6.05 7h12.1l-6.05-7zm0 0L5.25 2v5.887L12 1.25zM5.25 2L0 9l4.416-.68L5.25 2zM0 9l11.959 13.703.008-.014L4.443 9H0zm18.75-7l.834 6.32L24 9l-5.25-7zM24 9h-4.506l-7.523 13.69.029.06L24 9zM12 22.75l-.031-.057-.008.012.039.045zM5.436 9l6.533 13.686L18.564 9H5.436Z"/></svg></div><b>Sketch</b><span>Step 2</span></li>
+<li class=""><div class="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.852 8.981h-4.588V0h4.588c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.491-4.49 4.491zM12.735 7.51h3.117c1.665 0 3.019-1.355 3.019-3.019s-1.355-3.019-3.019-3.019h-3.117V7.51zm0 1.471H8.148c-2.476 0-4.49-2.014-4.49-4.49S5.672 0 8.148 0h4.588v8.981zm-4.587-7.51c-1.665 0-3.019 1.355-3.019 3.019s1.354 3.02 3.019 3.02h3.117V1.471H8.148zm4.587 15.019H8.148c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h4.588v8.98zM8.148 8.981c-1.665 0-3.019 1.355-3.019 3.019s1.355 3.019 3.019 3.019h3.117V8.981H8.148zM8.172 24c-2.489 0-4.515-2.014-4.515-4.49s2.014-4.49 4.49-4.49h4.588v4.441c0 2.503-2.047 4.539-4.563 4.539zm-.024-7.51a3.023 3.023 0 0 0-3.019 3.019c0 1.665 1.365 3.019 3.044 3.019 1.705 0 3.093-1.376 3.093-3.068v-2.97H8.148zm7.704 0h-.098c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h.098c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.49-4.49 4.49zm-.097-7.509c-1.665 0-3.019 1.355-3.019 3.019s1.355 3.019 3.019 3.019h.098c1.665 0 3.019-1.355 3.019-3.019s-1.355-3.019-3.019-3.019h-.098z"/></svg></div><b>Figma</b><span>Step 3</span></li>
+
+
+
+</ol>
+<script src="_embed.js?v=8"></script></body></html>

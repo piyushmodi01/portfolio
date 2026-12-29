@@ -1,0 +1,107 @@
+.sg-tabs { min-width: 0; max-width: 100%; font-family: var(--font-sans); color: var(--text-primary); }
+.sg-tabs__list {
+  --sg-x: 0px;
+  --sg-w: 0px;
+  position: relative;
+  display: inline-flex;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: var(--space-4);
+  overflow-x: auto;
+  scroll-padding-inline: var(--space-4);
+  scrollbar-width: none;
+  background: var(--state-hover);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-full);
+  box-shadow: var(--shadow-0);
+}
+.sg-tabs__list::-webkit-scrollbar { display: none; }
+.sg-tabs__tab {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  height: calc(var(--control-md) - var(--space-8) - 2px);
+  padding-inline: var(--space-16);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--radius-full);
+  font-family: inherit;
+  font-size: var(--text-label-md-size);
+  line-height: var(--text-label-md-line);
+  font-weight: var(--text-label-md-weight);
+  color: var(--text-muted);
+  white-space: nowrap;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: color var(--duration-fast) var(--easing);
+}
+.sg-tabs__tab:hover,
+.sg-tabs__tab[data-state="hover"] { color: var(--text-primary); }
+.sg-tabs__tab:active,
+.sg-tabs__tab[data-state="pressed"] { background: var(--state-pressed); color: var(--text-primary); }
+.sg-tabs__tab[aria-selected="true"] { background: var(--control-selected-bg); color: var(--control-selected-text); box-shadow: var(--shadow-1); border-color: var(--border-control); }
+.sg-tabs__tab:focus-visible,
+.sg-tabs__tab[data-state="focus"] { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.sg-tabs__tab:disabled,
+.sg-tabs__tab[aria-disabled="true"],
+.sg-tabs__tab:disabled:hover,
+.sg-tabs__tab:disabled:active { background: transparent; color: var(--text-disabled); cursor: not-allowed; }
+.sg-tabs__count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-width: var(--space-20);
+  height: var(--space-20);
+  padding-inline: var(--space-4);
+  border-radius: var(--radius-full);
+  background: var(--state-pressed);
+  color: var(--text-primary);
+  font-size: var(--text-caption-size);
+  line-height: var(--text-caption-line);
+  font-weight: var(--text-label-sm-weight);
+  font-variant-numeric: tabular-nums;
+}
+.sg-tabs__tab[aria-selected="true"] .sg-tabs__count { background: var(--control-selected-text); color: var(--control-selected-bg); }
+.sg-tabs__tab:disabled .sg-tabs__count,
+.sg-tabs__tab[aria-disabled="true"] .sg-tabs__count { background: transparent; color: var(--text-disabled); }
+.sg-tabs__panel { padding-top: var(--space-20); }
+.sg-tabs__panel[hidden] { display: none; }
+.sg-tabs__panel:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; border-radius: var(--radius-10); }
+
+.sg-tabs__list[data-sg-ready] .sg-tabs__tab[aria-selected="true"] { background: transparent; box-shadow: none; border-color: transparent; }
+.sg-tabs__list[data-sg-ready]::before {
+  content: "";
+  position: absolute;
+  top: var(--space-4);
+  bottom: var(--space-4);
+  left: 0; /* physical: the thumb offset is measured from the left edge in JS */
+  width: var(--sg-w);
+  background: var(--control-selected-bg);
+  border: 1px solid var(--border-control);
+  box-sizing: border-box;
+  border-radius: var(--radius-full);
+  box-shadow: var(--shadow-1);
+  transform: translateX(var(--sg-x));
+  transition: transform var(--duration-base) var(--easing), width var(--duration-base) var(--easing);
+}
+@media (pointer: coarse) {
+  .sg-tabs__tab { height: calc(var(--control-lg) - var(--space-8) - 2px); }
+  .sg-tabs__tab::after { content: ""; position: absolute; inset: calc(var(--space-4) * -1) 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sg-tabs__tab, .sg-tabs__list[data-sg-ready]::before { transition: none; }
+}
+
+@media (forced-colors: active) {
+  .sg-tabs__list { border-color: ButtonText; }
+  .sg-tabs__list[data-sg-ready]::before { background: Highlight; border-color: Highlight; forced-color-adjust: none; }
+  .sg-tabs__tab[aria-selected="true"] { color: HighlightText; forced-color-adjust: none; border-color: transparent; }
+  .sg-tabs__tab:focus-visible,
+  .sg-tabs__tab[data-state="focus"] { outline-color: Highlight; }
+  .sg-tabs__tab:disabled,
+  .sg-tabs__tab[aria-disabled="true"] { color: GrayText; }
+}

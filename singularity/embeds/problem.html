@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en" data-theme="accretion" data-mode="dark">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Without and with Singularity</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../dist/tokens.css"><link rel="stylesheet" href="../dist/singularity.css"><link rel="stylesheet" href="_embed.css">
+<style>
+body { padding-block: var(--space-12); }
+.bar { justify-content: center; margin-bottom: var(--space-20); }
+.stage { position: relative; }
+.row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-12); position: relative; z-index: 1; }
+.cell { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-14); padding: var(--space-20); display: flex; flex-direction: column; gap: var(--space-16); transition: border-color .5s ease, box-shadow .6s ease; }
+.cell h2 { margin: 0; font: 600 var(--text-label-md-size)/1.2 var(--font-sans); }
+.ui { background: var(--bg-page); border: 1px solid var(--border-subtle); border-radius: var(--radius-10); padding: var(--space-16); display: flex; flex-direction: column; gap: var(--space-12); min-height: 11rem; justify-content: center; transition: background .5s ease, border-color .5s ease, gap .5s ease; }
+.lab { font-size: 12px; }
+.in { display: flex; align-items: center; padding-inline: 12px; color: var(--text-muted); transition: all .5s ease; }
+.lab, .in { transition: all .5s ease; }
+.ui .sg-btn { align-self: flex-start; transition: all .5s ease; }
+.cell.fixed { border-color: var(--ember-400); box-shadow: 0 0 1.25rem color-mix(in srgb, var(--ember-400) 22%, transparent); }
+
+.d .lab, .cell.fixed .lab { font: 500 var(--text-caption-size)/1 var(--font-sans); color: var(--text-muted); letter-spacing: 0; text-transform: none; }
+.d .in, .cell.fixed .in { height: var(--control-field); padding: 0 12px; border: 1px solid var(--border-control); border-radius: var(--radius-10); background: var(--bg-card); font: 400 var(--text-body-sm-size) var(--font-sans); color: var(--text-muted); }
+
+.v:not(.fixed) .lab { font: 500 12px/1 system-ui, sans-serif; color: var(--text-muted); }
+.v:not(.fixed) .in { height: 38px; border: 1px solid #3a3a42; border-radius: 6px; background: #1b1b1f; font: 400 14px system-ui, sans-serif; }
+.v:not(.fixed) .sg-btn { height: 38px; padding-inline: 18px; border: 0; border-radius: 12px; background: linear-gradient(135deg, #d8530f, #962c09); color: #fff; font: 600 14px system-ui, sans-serif; }
+
+.a:not(.fixed) .ui { background: #f4f5f9; border-color: #dfe2ec; gap: 14px; }
+.a:not(.fixed) .lab { color: #5a6075; font: 500 11px/1 Georgia, serif; letter-spacing: .08em; text-transform: uppercase; }
+.a:not(.fixed) .in { height: 34px; padding: 0; border: 0; border-bottom: 2px solid #6d5dfc; border-radius: 0; background: transparent; color: #8a90a6; font: 400 15px Georgia, serif; }
+.a:not(.fixed) .sg-btn { align-self: stretch; height: 44px; border: 0; border-radius: 22px; background: linear-gradient(90deg, #6d5dfc, #3b82f6); color: #fff; font: 700 15px Georgia, serif; }
+.a:not(.fixed) .sg-btn:hover { transform: scale(1.03); }
+html[data-mode="light"] .v:not(.fixed) .in { background: #f1f1f3; border-color: #c4c4cc; color: #6c6c74; }
+html[data-mode="light"] .v:not(.fixed) .lab { color: #5c5c64; }
+html[data-mode="light"] .a:not(.fixed) .ui { border-color: #cfd3e2; }
+
+.hub { position: relative; z-index: 1; display: flex; justify-content: center; margin-top: var(--space-56); opacity: .0; transform: translateY(8px) scale(.96); transition: opacity .6s ease, transform .6s cubic-bezier(.2,.7,.2,1); }
+.pill { display: inline-flex; align-items: center; gap: var(--space-12); padding: var(--space-4) var(--space-20) var(--space-4) var(--space-4); background: var(--bg-card); border: 1px solid var(--ember-400); border-radius: var(--radius-full); box-shadow: 0 0 2rem color-mix(in srgb, var(--ember-400) 35%, transparent); }
+.pill svg { width: 2.75rem; height: 2.75rem; color: var(--text-primary); flex: none; }
+.pill b { font: 600 var(--text-label-md-size)/1 var(--font-sans); }
+svg.wires { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; z-index: 0; }
+.wires path { fill: none; stroke: var(--ember-400); stroke-width: 1.5; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; transition: stroke-dashoffset .9s cubic-bezier(.4,0,.2,1), opacity .4s ease; }
+.on .hub { opacity: 1; transform: none; }
+.on .wires path { stroke-dashoffset: 0; opacity: .7; }
+.gated .cell { opacity: 0; transform: translateY(14px); }
+.gated .cell.show { opacity: 1; transform: none; transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1), border-color .5s ease, box-shadow .6s ease; }
+@media (prefers-reduced-motion: reduce) { .gated .cell { opacity: 1; transform: none; } .hub { transform: none; } .wires path { transition: none; } }
+@media (max-width: 40rem) { .row { grid-template-columns: 1fr; } .ui { min-height: 0; } .hub { margin-top: var(--space-24); } svg.wires { display: none; } }
+</style></head>
+<body class="gated">
+<div class="bar"><div class="sg-segmented sg-segmented--md" id="seg" aria-label="Compare">
+  <button class="sg-segmented__item" role="radio" aria-checked="true" data-value="without" type="button">Without Singularity</button>
+  <button class="sg-segmented__item" role="radio" aria-checked="false" data-value="with" type="button">With Singularity</button>
+</div></div>
+<div class="stage" id="stage">
+<svg class="wires" id="wires" aria-hidden="true"><path pathLength="1"/><path pathLength="1"/><path pathLength="1"/></svg>
+<div class="row" id="row">
+  <section class="cell d" aria-label="Designer"><h2>Designer</h2>
+    <div class="ui"><div class="lab">Team name</div><div class="in">Design Platform</div><button class="sg-btn sg-btn--primary sg-btn--md" type="button" tabindex="-1">Save changes</button></div></section>
+  <section class="cell v" aria-label="Developer"><h2>Developer</h2>
+    <div class="ui"><div class="lab">Team name</div><div class="in">Design Platform</div><button class="sg-btn sg-btn--primary sg-btn--md" type="button" tabindex="-1">Save changes</button></div></section>
+  <section class="cell a" aria-label="AI"><h2>AI</h2>
+    <div class="ui"><div class="lab">Team name</div><div class="in">Design Platform</div><button class="sg-btn sg-btn--primary sg-btn--md" type="button" tabindex="-1">Submit</button></div></section>
+</div>
+<div class="hub" id="hub"><div class="pill"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="currentColor"><defs><linearGradient id="emb" gradientUnits="userSpaceOnUse" x1="14" y1="0" x2="50" y2="0"><stop offset="0" style="stop-color:var(--ember-700)"/><stop offset=".5" style="stop-color:var(--ember-400)"/><stop offset="1" style="stop-color:var(--ember-300)"/></linearGradient><clipPath id="tng"><circle cx="32" cy="32" r="16.5"/></clipPath></defs><path d="M 0.8 33.3 C 4.3 34 7.5 35 10.2 35 C 18.2 35 27.84 34.8 30.4 34.4 C 25.9 33.2 15.38 32.1 15.88 28.5 A 16.5 16.5 0 0 1 47.12 25.4 L 54.03 25.4 A 23 23 0 0 0 9 31.6 C 8.95 32.9 5.5 33.3 0.8 33.3ZM 63.2 30.7 C 59.7 30 56.5 29 53.8 29 C 45.8 29 36.16 29.2 33.6 29.6 C 38.1 30.8 48.62 31.9 48.12 35.5 A 16.5 16.5 0 0 1 16.88 38.6 L 9.97 38.6 A 23 23 0 0 0 55 32.4 C 55.05 31.1 58.5 30.7 63.2 30.7Z"/><path d="M 0.8 33.3 C 4.3 34 7.5 35 10.2 35 C 18.2 35 27.84 34.8 30.4 34.4 C 25.9 33.2 15.38 32.1 15.88 28.5 A 16.5 16.5 0 0 1 47.12 25.4 L 54.03 25.4 A 23 23 0 0 0 9 31.6 C 8.95 32.9 5.5 33.3 0.8 33.3ZM 63.2 30.7 C 59.7 30 56.5 29 53.8 29 C 45.8 29 36.16 29.2 33.6 29.6 C 38.1 30.8 48.62 31.9 48.12 35.5 A 16.5 16.5 0 0 1 16.88 38.6 L 9.97 38.6 A 23 23 0 0 0 55 32.4 C 55.05 31.1 58.5 30.7 63.2 30.7Z" fill="url(#emb)" clip-path="url(#tng)"/></svg><b>Singularity</b></div></div>
+</div>
+<script src="../dist/tokens.js"></script><script src="../dist/singularity.js"></script>
+<script>
+(function () {
+  function fixLab(c, on) { if (c.classList.contains("a")) { var b = c.querySelector(".sg-btn"); if (b) b.textContent = on ? "Save changes" : "Submit"; } }
+  var body = document.body, seg = document.getElementById("seg"), cells = [].slice.call(document.querySelectorAll(".cell"));
+  var stage = document.getElementById("stage"), hub = document.getElementById("hub"), paths = [].slice.call(document.querySelectorAll("#wires path"));
+  var calm = matchMedia("(prefers-reduced-motion: reduce)").matches, T = [], started = false, silent = false;
+  function later(fn, ms) { T.push(setTimeout(fn, ms)); }
+  function clear() { T.forEach(clearTimeout); T = []; }
+  function wire() {
+    var pill = hub.querySelector(".pill"), row = document.getElementById("row");
+    var hx = hub.offsetLeft + pill.offsetLeft + pill.offsetWidth / 2, hy = hub.offsetTop + pill.offsetTop;
+    cells.forEach(function (c, i) {
+      var cx = row.offsetLeft + c.offsetLeft + c.offsetWidth / 2, cy = row.offsetTop + c.offsetTop + c.offsetHeight, m = (hy - cy) / 2;
+      paths[i].setAttribute("d", "M" + cx + " " + cy + " C" + cx + " " + (cy + m) + " " + hx + " " + (hy - m) + " " + hx + " " + hy);
+    });
+  }
+  function reveal() { cells.forEach(function (c) { c.classList.add("show"); }); }
+  function setWith(on, staggered) {
+    clear();
+    if (!staggered) { cells.forEach(function (c) { c.classList.toggle("fixed", on); fixLab(c, on); }); body.classList.toggle("on", on); return; }
+    body.classList.add("on");
+    cells.forEach(function (c, i) { later(function () { c.classList.add("fixed"); fixLab(c, true); }, 900 + i * 260); });
+  }
+  function select(v) {
+    var it = seg.querySelector('[data-value="' + v + '"]');
+    if (seg._sgSelect) { silent = true; seg._sgSelect(it, false); silent = false; return; }
+    [].forEach.call(seg.children, function (b) { b.setAttribute("aria-checked", b === it ? "true" : "false"); });
+  }
+  function play() {
+    if (started) return; started = true;
+    wire();
+    cells.forEach(function (c, i) { later(function () { c.classList.add("show"); }, i * 380); });
+    if (calm) return;
+    later(function () { select("with"); setWith(true, true); }, 3200);
+  }
+  seg.addEventListener("sg:change", function (e) {
+    if (silent) return;
+    started = true; reveal(); wire();
+    setWith(e.detail.value === "with", false);
+  });
+  window.addEventListener("resize", wire);
+  window.addEventListener("message", function (e) { if (e.data && typeof e.data.sgPlay === "boolean") { if (e.data.sgPlay) play(); } });
+  if (calm) { select("with"); setWith(true, false); reveal(); started = true; }
+  wire();
+  if (!calm && window.parent === window) play();
+  if (window.ResizeObserver) new ResizeObserver(wire).observe(stage);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(wire);
+})();
+</script><script src="_embed.js?v=8"></script></body></html>
