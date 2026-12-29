@@ -1,10 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://piyushmodi.com/</loc></url>
-  <url><loc>https://piyushmodi.com/work.html</loc></url>
-  <url><loc>https://piyushmodi.com/about.html</loc></url>
-  <url><loc>https://piyushmodi.com/resume.html</loc></url>
-  <url><loc>https://piyushmodi.com/work/matlab.html</loc></url>
-  <url><loc>https://piyushmodi.com/work/forms-platform.html</loc></url>
-  <url><loc>https://piyushmodi.com/work/design-system.html</loc></url>
+  <url><loc>https://piyushmodi.com/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://piyushmodi.com/work.html</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://piyushmodi.com/about.html</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://piyushmodi.com/resume.html</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://piyushmodi.com/work/design-system.html</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://piyushmodi.com/work/matlab.html</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://piyushmodi.com/work/forms-platform.html</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://piyushmodi.com/resume.pdf</loc><lastmod>2026-12-28</lastmod></url>
 </urlset>

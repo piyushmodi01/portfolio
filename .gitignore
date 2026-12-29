@@ -7,3 +7,4 @@ singularity/dist/tests.js
 __pycache__/
 .DS_Store
 *.command
+resume-draft.*

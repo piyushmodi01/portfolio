@@ -1,0 +1,24 @@
+# Piyush Modi
+
+> Senior product designer in Sacramento, CA. Designs internal enterprise products and design systems, prototypes in code, and started his career as a developer. Open to senior and staff design roles and design system leadership.
+
+Contact: piyushmodi01@gmail.com. LinkedIn: https://www.linkedin.com/in/piyushmodi01
+
+## Case studies
+- [A design system connecting designers, developers and AI](https://piyushmodi.com/work/design-system.html): Singularity, a design system with checks and an AI skill that keep what designers and AI build consistent (2026).
+- [Improving MATLAB's plot viewing experience](https://piyushmodi.com/work/matlab.html): MathWorks, 2022 to 2024. In a usability study, engineers who could find the feature rose from 1 of 7 to 7 of 7, and arranging plots dropped from 35 to 45 seconds to 5 to 8.
+- [A form builder that helped teams ship government forms faster](https://piyushmodi.com/work/forms-platform.html): Deloitte, 2017 to 2020. Live in 5+ US state programs; developers estimate it cut about 60% of the work to build pages, forms, logic and themes.
+
+## About
+- [Work](https://piyushmodi.com/work.html): all case studies.
+- [About](https://piyushmodi.com/about.html): background, from computer science to design.
+- [Resume](https://piyushmodi.com/resume.html): career timeline, newest first. [PDF resume](https://piyushmodi.com/resume.pdf).
+
+## Career in brief
+- Jun 2025 to present: Product Designer (contract, via Red Oak Tech), for Apple. Internal enterprise platform and its design system. No further detail is public.
+- Feb 2024 to Jun 2025: Co-Founder and Design Lead, Capmov, a design studio for restaurants, small businesses and startups.
+- Jun 2022 to Feb 2024: Product Designer, MathWorks (MATLAB and Simulink).
+- Nov 2021 to Jun 2022: Product Designer (part-time), Copal.ai.
+- Dec 2020 to Aug 2021: Product Researcher (contract), Publicis Sapient for Tapestry.
+- Aug 2017 to Dec 2020: Product Designer, Deloitte.
+- Education: MS Human Factors and Ergonomics (HCI), San Jose State University, 2021 to 2023; BCA, Symbiosis International University, 2014 to 2017.
