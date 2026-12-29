@@ -135,3 +135,14 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 .tdiag.on path { stroke-dashoffset: 0; transition: stroke-dashoffset .7s var(--ease) calc(var(--d) * 1ms); }
 .tdiag.on circle { transform: scale(1); transition: transform .45s cubic-bezier(.2, 1.5, .4, 1) calc(var(--d) * 1ms); }
 @media (max-width: 700px) { .tdiag { display: none; } }
+
+@media (max-width: 700px) {
+  .yearnow { writing-mode: vertical-rl; transform: rotate(180deg); width: auto; left: calc(var(--pad) + (var(--railw) - 1.2em) / 2); font-size: 14px; }
+  .outs { gap: 10px 8px; }
+  .outs a { position: relative; padding: 8px 12px; font-size: 14px; }
+  .outs a::after { content: ""; position: absolute; inset: -5px -2px; }
+  .up a { position: relative; display: inline-block; }
+  .up a::after { content: ""; position: absolute; inset: -14px -8px; }
+  .bar.top { background: linear-gradient(var(--bg) 78%, transparent); }
+}
+@media (max-height: 500px) and (orientation: landscape) { .trace.car, .trace.plane { max-height: 55svh; width: auto; aspect-ratio: auto; } .trace.car svg, .trace.plane svg { height: 55svh; width: auto; } }

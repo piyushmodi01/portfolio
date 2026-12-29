@@ -13,8 +13,8 @@
 <meta property="og:description" content="Page not found.">
 <meta name="twitter:card" content="summary">
 <link rel="preload" href="/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/styles.css">
-<link rel="stylesheet" href="/landing.css?v=41">
+<link rel="stylesheet" href="/styles.css?v=4">
+<link rel="stylesheet" href="/landing.css?v=51">
 <script>
   (function () {
     var d = document.documentElement, q = new URLSearchParams(location.search);
@@ -40,9 +40,22 @@
   </nav>
 </header>
 <div class="sheet" id="sheet" aria-hidden="true"><nav aria-label="Menu"><a href="/work.html">Work</a><a href="/about.html">About</a><a href="/resume.html">Resume</a></nav></div>
-<main class="case">
-  <h1>That page is not here.</h1>
-  <p class="lede">It may have moved. Try <a class="plain" href="/index.html">home</a> or <a class="plain" href="/work.html">my work</a>.</p>
+<main class="case nf">
+  <p class="kick">Error 404</p>
+  <h1>This page didn't make the final cut.</h1>
+  <figure class="nf-art" aria-hidden="true">
+    <svg viewBox="0 0 800 220" preserveAspectRatio="xMidYMid meet">
+      <path class="nf-line" pathLength="1" d="M10 120 C110 50 210 190 330 110 S500 40 590 118 L650 118"/>
+      <path class="nf-gap" d="M650 118 L790 118"/>
+      <text class="nf-q" x="705" y="100">?</text>
+      <circle class="nf-dot" r="7" cx="0" cy="0">
+        <animateMotion begin="1.9s" dur="5.5s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0.78;0.84;1" keyTimes="0;0.6;0.7;1" path="M10 120 C110 50 210 190 330 110 S500 40 590 118 L650 118 L672 112 L690 150 L700 215"/>
+        <animate attributeName="opacity" begin="1.9s" dur="5.5s" repeatCount="indefinite" values="0;1;1;0;0" keyTimes="0;0.03;0.8;0.92;1"/>
+      </circle>
+    </svg>
+    <figcaption>Status: won't fix. Works as designed.</figcaption>
+  </figure>
+  <p class="lede">Maybe it was cut in review. Maybe it never got a ticket. Either way, nothing to see here. Try <a class="plain" href="/index.html">home</a> or <a class="plain" href="/work.html">my work</a>.</p>
 </main>
 
 <footer class="bar foot end">
@@ -52,5 +65,11 @@
     <button class="copy" type="button" data-email="piyushmodi01@gmail.com"><span class="copy-label">piyushmodi01@gmail.com</span><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5" stroke="currentColor"/><path d="M10.5 3.5v-.5A1.5 1.5 0 0 0 9 1.5H3A1.5 1.5 0 0 0 1.5 3v6A1.5 1.5 0 0 0 3 10.5h.5" stroke="currentColor"/></svg></button></span>
 </footer>
 <script src="/site.js?v=1"></script>
+<script>
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    document.querySelectorAll(".nf-dot animateMotion, .nf-dot animate").forEach(function (n) { n.remove(); });
+    var d = document.querySelector(".nf-dot"); d.setAttribute("cx", 650); d.setAttribute("cy", 118);
+  }
+</script>
 </body>
 </html>

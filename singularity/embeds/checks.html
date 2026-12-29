@@ -56,6 +56,9 @@ body { padding: var(--space-24); }
 @media (max-width: 64rem) { .two, .two.st { grid-template-columns: minmax(0, 1fr); } .under, .log, .cbox { min-height: 0; } .mx { grid-template-columns: 4rem repeat(5, minmax(0, 1fr)); } .mx .sg-btn { padding-inline: 5px; } .bar { grid-template-columns: 6rem minmax(0, 1fr) 2rem; } }
 .mx { column-gap: var(--space-16); row-gap: var(--space-16); } .mx .cell { min-width: 0; } .mx .cell .sg-btn { width: 100%; min-width: 0; padding-inline: 0; justify-content: center; } .mx .h { font-size: 11px; }
 @media (min-width: 64.01rem) { .two.st { grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr) minmax(0, 1fr); } }
+@media (pointer: coarse), (max-width: 34rem) { .tab { min-height: 44px; display: inline-flex; align-items: center; } }
+@media (max-width: 34rem) { .code { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 24px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 24px), transparent); } .code:hover, .code:focus { -webkit-mask-image: none; mask-image: none; } }
+@media (max-width: 34rem) { .sg-btn { white-space: nowrap; flex: none; } }
 </style></head>
 <body>
 <div class="tabs" role="tablist" id="tabs" aria-label="Checks"></div>
@@ -64,7 +67,7 @@ body { padding: var(--space-24); }
     <p class="q">Does the text read, and does it use the tokens?</p>
     <div class="two">
       <div><p class="colh">The UI</p><div class="under"><h3 class="m-title" data-ring id="c-title">Delete this team?</h3><p class="m-body" data-ring id="c-body">This removes the team and its members. It cannot be undone.</p><div class="m-row"><button class="sg-btn sg-btn--secondary sg-btn--md" type="button" tabindex="-1">Cancel</button><button class="sg-btn sg-btn--primary sg-btn--md" type="button" tabindex="-1" data-ring id="c-btn">Delete team</button></div></div></div>
-      <div><p class="colh">The code</p><div class="cbox"><pre class="code" id="code0"></pre></div></div>
+      <div><p class="colh">The code</p><div class="cbox"><pre class="code" tabindex="0" id="code0"></pre></div></div>
       <div><p class="colh">The check</p><div class="log" id="l0"></div></div>
     </div>
   </section>
@@ -72,7 +75,7 @@ body { padding: var(--space-24); }
     <p class="q">Is every state there?</p>
     <div class="two st">
       <div><p class="colh">The UI</p><div class="under"><div class="mx" id="mx"></div></div></div>
-      <div><p class="colh">The code</p><div class="cbox"><pre class="code" id="code2"></pre></div></div>
+      <div><p class="colh">The code</p><div class="cbox"><pre class="code" tabindex="0" id="code2"></pre></div></div>
       <div><p class="colh">The check</p><div class="log" id="l2"></div></div>
     </div>
   </section>
@@ -80,7 +83,7 @@ body { padding: var(--space-24); }
     <p class="q">Does a page built by AI follow the rules?</p>
     <div class="two">
       <div><p class="colh">team-settings.html, built with no system</p><div class="under"><div class="mp" id="mp"><div class="mph">Team settings</div><div class="mpi" data-ring id="mpi">Design Platform</div><button class="mpb" id="mpb" data-ring type="button" tabindex="-1">Save changes</button></div><div class="big" id="big">0<small id="bigl">findings</small></div></div></div>
-      <div><p class="colh">The code</p><div class="cbox"><pre class="code" id="code3"></pre></div></div>
+      <div><p class="colh">The code</p><div class="cbox"><pre class="code" tabindex="0" id="code3"></pre></div></div>
       <div><p class="colh">The check</p><div class="log" id="l3"></div></div>
     </div>
   </section>

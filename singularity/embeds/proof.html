@@ -30,6 +30,9 @@ body { padding: var(--space-24); }
 .badge.bad { color: var(--status-danger); border-color: var(--status-danger); } .badge.good { color: var(--status-success); border-color: var(--status-success); }
 .foot { display: flex; justify-content: space-between; align-items: center; margin-top: var(--space-12); gap: var(--space-12); }
 .foot span { font: 400 var(--text-caption-size) var(--font-mono); color: var(--text-muted); }
+.foot { flex-wrap: wrap; }
+.foot span { flex: 1 1 14rem; min-width: 0; }
+#again { flex: none; white-space: nowrap; }
 @media (max-width: 48rem) { .duo { grid-template-columns: 1fr; } }
 </style></head>
 <body>

@@ -45,11 +45,15 @@ svg.wires { position: absolute; inset: 0; width: 100%; height: 100%; pointer-eve
 .gated .cell.show { opacity: 1; transform: none; transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1), border-color .5s ease, box-shadow .6s ease; }
 @media (prefers-reduced-motion: reduce) { .gated .cell { opacity: 1; transform: none; } .hub { transform: none; } .wires path { transition: none; } }
 @media (max-width: 40rem) { .row { grid-template-columns: 1fr; } .ui { min-height: 0; } .hub { margin-top: var(--space-24); } svg.wires { display: none; } }
+.bar .sg-segmented { max-width: 100%; }
+.bar .sg-segmented__item { flex: 1 1 0; min-width: 0; white-space: nowrap; }
+.sg-segmented .s { display: none; }
+@media (max-width: 24rem) { .bar .sg-segmented { display: flex; width: 100%; } .sg-segmented .l { display: none; } .sg-segmented .s { display: inline; } }
 </style></head>
 <body class="gated">
 <div class="bar"><div class="sg-segmented sg-segmented--md" id="seg" aria-label="Compare">
-  <button class="sg-segmented__item" role="radio" aria-checked="true" data-value="without" type="button">Without Singularity</button>
-  <button class="sg-segmented__item" role="radio" aria-checked="false" data-value="with" type="button">With Singularity</button>
+  <button class="sg-segmented__item" role="radio" aria-checked="true" data-value="without" type="button"><span class="l">Without Singularity</span><span class="s">Without</span></button>
+  <button class="sg-segmented__item" role="radio" aria-checked="false" data-value="with" type="button"><span class="l">With Singularity</span><span class="s">With</span></button>
 </div></div>
 <div class="stage" id="stage">
 <svg class="wires" id="wires" aria-hidden="true"><path pathLength="1"/><path pathLength="1"/><path pathLength="1"/></svg>

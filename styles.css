@@ -186,3 +186,10 @@ html[data-theme="light"] .theme .i-moon { display: block; }
 .sheet.open a:nth-child(3) { transition-delay: 140ms; }
 @media (max-width: 700px) { .menu { display: inline-flex; } }
 @media (min-width: 701px) { .sheet { display: none; } }
+
+@media (max-width: 700px), (pointer: coarse) {
+  .menu, .theme, .mark, .copy, .foot .links a { position: relative; }
+  .menu::after, .theme::after { content: ""; position: absolute; inset: -13px -8px; }
+  .mark::after { content: ""; position: absolute; inset: -3px 0; }
+  .copy::after, .foot .links a::after { content: ""; position: absolute; inset: -14px -4px; }
+}

@@ -12,13 +12,32 @@
     fm: [ring(50, 34, 10), ring(130, 34, 10), ring(210, 34, 10), ring(290, 34, 10), "M60 34 H120 M140 34 H200 M220 34 H280", box(50, 76, 220, 30, 6), box(50, 118, 140, 30, 6), "M50 164 h220", "M214 128 l10 10 l22 -24"],
   };
   const PIC = { ds: "work/img/ds-hero-hover.jpg", mx: { dark: "work/img/matlab-00-hero-dark.jpg", light: "work/img/matlab-00-hero-original.png" }, fm: { dark: "work/img/deloitte-hero-dark-hover.jpg", light: "work/img/deloitte-hero-light-hover.jpg" } };
+  const THUMB = { ds: "work/img/thumb-ds.jpg", mx: { dark: "work/img/thumb-mx-dark.jpg", light: "work/img/thumb-mx-light.jpg" }, fm: { dark: "work/img/thumb-fm-dark.jpg", light: "work/img/thumb-fm-light.jpg" } };
+  const im = (src, cls) => `<img class="${cls}" src="${src}" alt="" width="720" height="450" loading="lazy" decoding="async">`;
+  const small = matchMedia("(hover: none), (max-width: 900px)");
+  let thumbsDone = false;
+  const initThumbs = () => {
+    if (thumbsDone || !small.matches) return;
+    thumbsDone = true;
+    document.querySelectorAll(".proj").forEach((a) => {
+      const t = a.querySelector(".thumb"), p = THUMB[a.dataset.v];
+      if (!t || !p) return;
+      t.insertAdjacentHTML("beforeend", typeof p === "string" ? im(p, "ph") : im(p.dark, "ph th-dark") + im(p.light, "ph th-light"));
+      if (stat) t.querySelectorAll("img").forEach((i) => { i.loading = "eager"; });
+      t.querySelectorAll("img").forEach((i) => { const ok = () => i.classList.add("ld"); i.complete ? ok() : i.addEventListener("load", ok, { once: true }); });
+    });
+  };
   const NAMES = { ds: "Design system, drawn as tokens to screens", mx: "MATLAB plot with a checkbox", fm: "Form platform, step by step" };
   const art = (k) => `<svg viewBox="0 0 320 200" aria-hidden="true">${ART[k].map((d, i) => `<path pathLength="1" style="--i:${i}" d="${d}"/>`).join("")}</svg>`;
   document.querySelectorAll(".proj").forEach((a) => { const t = a.querySelector(".thumb"); if (t && ART[a.dataset.v]) t.innerHTML = art(a.dataset.v); });
 
   // Cursor-following preview on desktop.
   const look = document.querySelector(".look");
-  if (look && !stat && matchMedia("(hover: hover) and (min-width: 901px)").matches) {
+  const lookMQ = matchMedia("(hover: hover) and (min-width: 901px)");
+  let lookDone = false;
+  const initLook = () => {
+    if (lookDone || !look || stat || !lookMQ.matches) return;
+    lookDone = true;
     look.innerHTML = Object.keys(ART).map((k) => PIC[k] ? (typeof PIC[k] === "string" ? `<img class="pic" data-v="${k}" src="${PIC[k]}" alt="" loading="lazy">` : `<img class="pic th-dark" data-v="${k}" src="${PIC[k].dark}" alt="" loading="lazy"><img class="pic th-light" data-v="${k}" src="${PIC[k].light}" alt="" loading="lazy">`) : art(k).replace("<svg", `<svg data-v="${k}"`)).join("") + `<span class="tag">Placeholder drawing</span>`;
     const out = document.createElement("p"); out.className = "out"; look.appendChild(out);
     let raf = 0, tx = 0, ty = 0, x = 0, y = 0, shown = false;
@@ -51,7 +70,9 @@
       });
       a.addEventListener("blur", leave);
     });
-  }
+  };
+  initLook(); lookMQ.addEventListener("change", initLook);
+  initThumbs(); small.addEventListener("change", initThumbs);
 
   // Touch and small screens have no hover, so each row shows its result line.
   document.querySelectorAll(".proj[data-res]").forEach((a) => {
